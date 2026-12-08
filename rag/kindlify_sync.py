@@ -26,6 +26,12 @@ Co se vynechává (rozhodnutí 2026-10-04):
   * díla s méně než `--min-chapters-count` (2) kapitolami: bez stromu jsou
     ve čtečce plochá; přibudou, až pro ně bude detektor kapitol.
 
+Obálky (`--covers DIR`, PLAN-covers.md v Kindlify): obrázek `<asset>_s1.png`
+z dávky `cover_images.py` se převede na `assets/covers/<asset>.webp`
+(400×600, ořez okrajů o 2 %, WebP q75, `magick`) a index dostane pole
+`cover`. Pole se odvozuje ze souborů v `assets/covers/`, takže index bez
+`--covers` obálky nezahodí. Ruční demo knihy si berou obálku svého díla.
+
 Bundle se přepisuje jen při změně obsahu (`pipelineVersion` je otisk), ne
 při každém běhu — `generatedAt` by jinak dělal z každé noci commit všech děl.
 """
@@ -44,6 +50,34 @@ from catalog import query_works  # noqa: E402
 from export_bundle import asset_name, export_work, report, walk_nodes  # noqa: E402
 
 INDEX = "index.json"
+COVERS = "covers"
+COVER_SIZE = "400x600"
+# Hand-written demo bundles share the cover of the corpus work they demo.
+DEMO_COVERS = {"dao_de_jing": "zh_daodejing", "analects": "zh_lunyu"}
+
+
+def covers_dir(out: Path) -> Path:
+    """assets/covers next to assets/bundles."""
+    return out.parent / COVERS
+
+
+def export_covers(src: Path, out: Path, assets: list[str]) -> list[str]:
+    """Convert `<asset>_s1.png` from `src` to `covers/<asset>.webp`.
+
+    Only missing or older WebPs are written; returns the assets written.
+    """
+    dest = covers_dir(out)
+    dest.mkdir(exist_ok=True)
+    written = []
+    for asset in assets:
+        png = src / f"{DEMO_COVERS.get(asset, asset)}_s1.png"
+        webp = dest / f"{asset}.webp"
+        if not png.exists() or (webp.exists() and webp.stat().st_mtime >= png.stat().st_mtime):
+            continue
+        subprocess.run(["magick", str(png), "-gravity", "center", "-crop", "96%x96%+0+0", "+repage",
+                        "-resize", f"{COVER_SIZE}!", "-quality", "75", str(webp)], check=True)
+        written.append(asset)
+    return written
 
 
 def ready_works(conn, *, priority: int, min_chunks: float, min_chapters: float,
@@ -88,6 +122,7 @@ def build_index(out: Path) -> dict:
     nevyrábí. Ruční `label` u existující položky se zachová (demo knihy mají
     kratší popisek, na který spoléhá integrační test Kindlify)."""
     old = {e["asset"]: e for e in (read_json(out / INDEX) or {}).get("bundles", [])}
+    covers = covers_dir(out)
     entries = []
     for path in sorted(out.glob("*.json")):
         if path.name == INDEX or not (b := read_json(path)):
@@ -102,6 +137,8 @@ def build_index(out: Path) -> dict:
             "nodes": sum(1 for _ in walk_nodes(m["tree"])) if m.get("tree") else 0,
             "pipelineVersion": m.get("pipelineVersion", ""),
         })
+        if (covers / f"{asset}.webp").exists():
+            entries[-1]["cover"] = f"{asset}.webp"
     # Demo (ručně psané) napřed, ať zůstanou tam, kde je uživatel zná.
     entries.sort(key=lambda e: (not e["pipelineVersion"].startswith("demo"), e["label"]))
     return {"schemaVersion": "1.0", "bundles": entries}
@@ -137,6 +174,7 @@ def main() -> int:
     p.add_argument("--commit", action="store_true", help="s --write: commitnout změny v repu Kindlify")
     p.add_argument("--branch", default="main",
                    help="--commit jen na téhle větvi Kindlify (jinde by bundly přistály v cizí práci)")
+    p.add_argument("--covers", type=Path, help="s --write: PNG obálek z cover_images.py → assets/covers")
     p.add_argument("--dsn", default=os.getenv("PG_DSN"))
     args = p.parse_args()
 
@@ -173,6 +211,13 @@ def main() -> int:
         print("nanečisto — zapíše až --write", file=sys.stderr)
         return 0
 
+    paths = [args.out]
+    if args.covers:
+        assets = sorted(q.stem for q in args.out.glob("*.json") if q.name != INDEX)
+        done = export_covers(args.covers, args.out, assets)
+        print(f"obálek zapsáno: {len(done)}", file=sys.stderr)
+        paths.append(covers_dir(args.out))
+
     index_path = args.out / INDEX
     index = build_index(args.out)
     if read_json(index_path) != index:
@@ -188,7 +233,7 @@ def main() -> int:
             print(f"commit vynechán: Kindlify je na větvi '{branch}', ne '{args.branch}'", file=sys.stderr)
             return 0
         msg = f"bundles: sync z knihovny ({len(changed)} změněno)\n\n" + "\n".join(changed)
-        if git_commit(repo, [args.out], msg):
+        if git_commit(repo, paths, msg):
             print(f"commit v {repo}", file=sys.stderr)
     return 0
 

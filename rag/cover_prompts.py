@@ -59,7 +59,9 @@ DEFAULT_PALETTE = "black ink with one muted red on cream paper"
 
 SYSTEM = ("You are an art director for a series of classic-literature book covers. You describe ONE image "
           "for each work: a scene, object or symbol that a reader of the work would recognise. "
-          "Never describe text, letters, titles or portraits of real historical people. Return ONLY JSON.")
+          "Never describe text, letters, titles or portraits of real historical people. Never show maps, "
+          "scrolls or books with visible writing, inscribed steles, tablets or signs: the image model fills "
+          "them with garbled letters. Return ONLY JSON.")
 
 USER = """Work: "{name}" (original title {title}; {author}; tradition {group}; original language {lang}; {period}; form {form})
 Summary (Czech): {summary}
@@ -67,7 +69,8 @@ Keywords (Czech): {keywords}
 
 Write the cover motif in English, 40–70 words: what is shown, the composition (foreground/background),
 one or two concrete details from the work. No style words (the series style is added later),
-no text or lettering, no faces of real historical persons (show figures from behind, small, or as symbols).
+no text or lettering, no maps, no written scrolls, books, steles or inscriptions,
+no faces of real historical persons (show figures from behind, small, or as symbols).
 
 Return JSON: {{"motif": "..."}}"""
 
@@ -132,6 +135,7 @@ def main() -> int:
     p.add_argument("--work")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--force", action="store_true", help="přegenerovat i hotová")
+    p.add_argument("--redo", help="přegenerovat díla, jejichž cover_prompt odpovídá regexu (POSIX, bez ohledu na velikost)")
     p.add_argument("--dump", type=Path, help="jen zapsat JSONL finálních promptů pro obrazový model")
     args = p.parse_args()
     if not args.dsn:
@@ -146,7 +150,9 @@ def main() -> int:
 
     with psycopg.connect(args.dsn) as conn_r, psycopg.connect(args.dsn) as conn_w:
         where, params = ["summary_medium IS NOT NULL"], []
-        if not args.force:
+        if args.redo:
+            where.append("cover_prompt ~* %s"); params.append(args.redo)
+        elif not args.force:
             where.append("(cover_input_sha IS NULL OR cover_input_sha NOT LIKE %s)"); params.append(PROMPT_VERSION + ":%")
         if args.priority:
             where.append("priority <= %s"); params.append(args.priority)
