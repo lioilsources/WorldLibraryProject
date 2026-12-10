@@ -111,3 +111,13 @@ def test_toc_marks_and_front_matter():
     ch = build(list(map(str, range(20))), marks)
     assert [c.heading for c in ch] == ["Cover", "Fargard I", "Index"]
     assert [is_front_matter(c.heading) for c in ch] == [True, False, True]
+
+
+def test_md_heading_three_levels():
+    """Texty převedené ze strukturovaného zdroje: '#' kniha, '##' kapitola,
+    '###' oddíl; ref je nadpis bez závorky (hebrejská Bible: 'פרק 1 (Gen 1)')."""
+    lines = ["Biblia Hebraica — Gen", "", "# Kniha první (úvod)", "a", "## פרק 1 (Gen 1)", "1 b",
+             "### Oddíl A", "c", "## פרק 2 (Gen 2)", "1 d", "#bez mezery není nadpis"]
+    ch = detect(lines, "md_heading")
+    assert [(c.level, c.ref) for c in ch] == [(1, "Kniha první"), (2, "פרק 1"), (3, "Oddíl A"), (2, "פרק 2")]
+    assert ch[1].heading == "פרק 1 (Gen 1)"
