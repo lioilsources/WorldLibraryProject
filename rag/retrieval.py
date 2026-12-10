@@ -37,14 +37,6 @@ def fold(text: str) -> str:
 # („v Therígáthě", „Milindovy otázky"), takže „therigath" trefí obojí.
 # Alias se hledá od hranice slova, takže kmen nechytá vnitřek jiného slova.
 
-MBH_TRANSLATION = tuple(
-    f"Mahábhárata {i:02d} — {name}" for i, name in enumerate(
-        ["Ádiparva", "Sabháparva", "Vanaparva", "Virátaparva",
-         "Udjógaparva", "Bhíšmaparva", "Drónaparva", "Karnaparva",
-         "Šaljaparva", "Sauptikaparva", "Stríparva", "Šántiparva",
-         "Anušásanaparva", "Ášvamédhikaparva", "Ášramavásikaparva",
-         "Mausalaparva", "Maháprasthánikaparva", "Svargáróhanaparva"], 1)
-)
 MBH_ORIGINAL = tuple(
     f"Mahābhārata {i:02d} — {name}" for i, name in enumerate(
         ["Ādiparvan", "Sabhāparvan", "Āraṇyakaparvan", "Virāṭaparvan", "Udyogaparvan", "Bhīṣmaparvan",
@@ -120,28 +112,28 @@ ALIASES: dict[str, tuple[str, ...]] = {
                  "Paṭṭhānapāḷi 4", "Paṭṭhānapāḷi 5"),
     # --- sanskrt ---
     # Mahábhárata: originál z GRETIL (IAST) i Ganguliho překlad, dokud se nesmaže
-    "mahabharat": tuple(MBH_TRANSLATION) + tuple(MBH_ORIGINAL),
-    "adiparv": (MBH_TRANSLATION[0], MBH_ORIGINAL[0]),
-    "sabhaparv": (MBH_TRANSLATION[1], MBH_ORIGINAL[1]),
-    "vanaparv": (MBH_TRANSLATION[2], MBH_ORIGINAL[2]),
-    "virataparv": (MBH_TRANSLATION[3], MBH_ORIGINAL[3]),
-    "udjogaparv": (MBH_TRANSLATION[4], MBH_ORIGINAL[4]),
-    "bhismaparv": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
-    "dronaparv": (MBH_TRANSLATION[6], MBH_ORIGINAL[6]),
-    "karnaparv": (MBH_TRANSLATION[7], MBH_ORIGINAL[7]),
-    "saljaparv": (MBH_TRANSLATION[8], MBH_ORIGINAL[8]),
-    "sauptikaparv": (MBH_TRANSLATION[9], MBH_ORIGINAL[9]),
-    "striparv": (MBH_TRANSLATION[10], MBH_ORIGINAL[10]),
-    "santiparv": (MBH_TRANSLATION[11], MBH_ORIGINAL[11]),
-    "anusasanaparv": (MBH_TRANSLATION[12], MBH_ORIGINAL[12]),
-    "asvamedhikaparv": (MBH_TRANSLATION[13], MBH_ORIGINAL[13]),
-    "asramavasikaparv": (MBH_TRANSLATION[14], MBH_ORIGINAL[14]),
-    "mausalaparv": (MBH_TRANSLATION[15], MBH_ORIGINAL[15]),
-    "mahaprasthanikaparv": (MBH_TRANSLATION[16], MBH_ORIGINAL[16]),
-    "svargarohanaparv": (MBH_TRANSLATION[17], MBH_ORIGINAL[17]),
+    "mahabharat": MBH_ORIGINAL,
+    "adiparv": (MBH_ORIGINAL[0],),
+    "sabhaparv": (MBH_ORIGINAL[1],),
+    "vanaparv": (MBH_ORIGINAL[2],),
+    "virataparv": (MBH_ORIGINAL[3],),
+    "udjogaparv": (MBH_ORIGINAL[4],),
+    "bhismaparv": (MBH_ORIGINAL[5],),
+    "dronaparv": (MBH_ORIGINAL[6],),
+    "karnaparv": (MBH_ORIGINAL[7],),
+    "saljaparv": (MBH_ORIGINAL[8],),
+    "sauptikaparv": (MBH_ORIGINAL[9],),
+    "striparv": (MBH_ORIGINAL[10],),
+    "santiparv": (MBH_ORIGINAL[11],),
+    "anusasanaparv": (MBH_ORIGINAL[12],),
+    "asvamedhikaparv": (MBH_ORIGINAL[13],),
+    "asramavasikaparv": (MBH_ORIGINAL[14],),
+    "mausalaparv": (MBH_ORIGINAL[15],),
+    "mahaprasthanikaparv": (MBH_ORIGINAL[16],),
+    "svargarohanaparv": (MBH_ORIGINAL[17],),
     # Bhagavadgíta je zpěv uvnitř Bhíšmaparvy (6.23–40) — vlastní dílo v korpusu není
-    "bhagavadgit": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
-    "bhagavad git": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
+    "bhagavadgit": (MBH_ORIGINAL[5],),
+    "bhagavad git": (MBH_ORIGINAL[5],),
     # Rámájana: originál z GRETIL
     "ramajan": RAMAYANA, "ramayan": RAMAYANA,
     "balakand": (RAMAYANA[0],),
@@ -154,8 +146,8 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "juddhakand": (RAMAYANA[5],),
     "yuddhakand": (RAMAYANA[5],),
     "uttarakand": (RAMAYANA[6],),
-    "rigved": ("rigveda complete sanskrit", "Ṛgveda-Saṃhitā"),
-    "rgved": ("rigveda complete sanskrit", "Ṛgveda-Saṃhitā"),
+    "rigved": ("Ṛgveda-Saṃhitā",),
+    "rgved": ("Ṛgveda-Saṃhitā",),
     # --- evropská tradice ---
     "beowulf": ("Beowulf", "Beowulf: An Anglo-Saxon Epic Poem"),
     "edd": ("The poetic Edda",
@@ -509,8 +501,8 @@ def _selftest() -> None:
         "The poetic Edda": "Starší (Poetická) Edda (překlad H. A. Bellows)",
         "The Younger Edda; Also called Snorre's Edda, or The Prose Edda":
             "Mladší (Snorriho) Edda",
-        "Mahábhárata 06 — Bhíšmaparva": None,
-        "Mahábhárata 02 — Sabháparva": None,
+        "Mahābhārata 06 — Bhīṣmaparvan": None,
+        "Mahābhārata 02 — Sabhāparvan": None,
     }
     # katalog v NFD, jako ho vrací Chroma
     catalog = {unicodedata.normalize("NFD", k): v for k, v in catalog.items()}
@@ -522,7 +514,7 @@ def _selftest() -> None:
     assert route("Na co se ptá král Milinda?", idx) == [nfd("Milindapañhapāḷi")]
     assert route("Otázky krále Milindy", idx) == [nfd("Milindapañhapāḷi")]
     # průnik: širší alias + užší → užší
-    assert route("Bhagavadgíta z Mahábháraty", idx) == [nfd("Mahábhárata 06 — Bhíšmaparva")]
+    assert route("Bhagavadgíta z Mahábháraty", idx) == [nfd("Mahābhārata 06 — Bhīṣmaparvan")]
     # prázdný průnik → sjednocení
     assert route("Srovnej Tao te ťing a Zhuangziho", idx) == ["dao de jing", "zhuangzi lzh"]
     # obecná otázka nesměruje nikam
@@ -546,14 +538,14 @@ def _selftest() -> None:
     # celá skupina → filtr na skupinu, nic → bez filtru
     scope = {
         "pi.dn": ("pali", work_traditions("pali")),
-        "sa.mbh06": ("sanskrit", work_traditions("sanskrit")),
+        "sa.mahabharata06": ("sanskrit", work_traditions("sanskrit")),
         "sa.akosa": ("sanskrit", work_traditions("sanskrit", ["buddhism"])),
         "zh.daodejing": ("chinese", work_traditions("chinese", ["chinese", "taoism"])),
         "zh.lunyu": ("chinese", work_traditions("chinese", ["chinese", "confucianism"])),
     }
     assert route_traditions("Co učí buddhismus o prázdnotě?") == ["buddhism"]
     assert scope_for_traditions(["buddhism"], scope) == (["pi.dn", "sa.akosa"], [])
-    assert scope_for_traditions(["hinduism"], scope) == (["sa.mbh06"], [])
+    assert scope_for_traditions(["hinduism"], scope) == (["sa.mahabharata06"], [])
     assert scope_for_traditions(["theravada"], scope) == ([], ["pali"])
     assert scope_for_traditions(route_traditions("Jak čínská filosofie chápe ctnost?"), scope) == ([], ["chinese"])
     assert scope_for_traditions(route_traditions("Co říká taoismus o nečinnosti?"), scope) == (["zh.daodejing"], [])
