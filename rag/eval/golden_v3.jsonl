@@ -30,3 +30,5 @@
 {"q": "Vypiš mi kapitoly Čuang-c' v originále.", "intent": "chapters", "expect_work": "zh.zhuangzi_lzh"}
 {"q": "Vypiš mi kapitoly Rgvédu v originále.", "intent": "chapters", "expect_work": "sa.rigveda"}
 {"q": "O čem je Sundarakánda Rámájany?", "intent": "work_overview", "expect_work": "sa.ram5"}
+{"q": "O čem je Kniha Jób?", "intent": "work_overview", "expect_work": "he.wlc18"}
+{"q": "Vypiš mi kapitoly Knihy Rút v hebrejském originále.", "intent": "chapters", "expect_work": "he.wlc08"}

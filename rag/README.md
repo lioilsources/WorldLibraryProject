@@ -283,7 +283,8 @@ jen 3,8 GB RAM a index se jí stránkoval ze swapu.
   na fixtuře v `tests/fixtures/<zdroj>/`.
 - **Kapitoly** (`chapters.py`): detektory per tradice (čínské 第…章, pálijské vagga › sutta,
   Mahábhárata SECTION, Gutenberg CHAPTER s obsahem, Hegel z osnovy PDF, Rgvéd HYMN, PDF bookmarks
-  pro Avestu a Texty pyramid). Perseus má kapitoly v TEI (`perseus_tei.py`, jen originály).
+  pro Avestu a Texty pyramid; `md_heading` čte `#`/`##`/`###` v textech, které jsme sami převedli
+  ze strukturovaného zdroje — hebrejská Bible z OSIS, kapitola = `## פרק N`). Perseus má kapitoly v TEI (`perseus_tei.py`, jen originály).
   Chunk nikdy nekříží kapitolu; velikost per jazyk (pálí 1 100 zn., čínština 500 — měřeno
   tokenizerem e5, limit 512: dřív bylo 100 % pálijských chunků nad limit).
 - **ID**: `work_id` slug (`zh.daodejing`, `grc.tlg0012.tlg001`), kapitola `…:0008`, chunk

@@ -34,3 +34,7 @@
 {"q": "Jak zní první hymnus Rgvédu k Agnimu (agnim īḻe purohitaṁ)?", "expect_work": "Ṛgveda-Saṃhitā", "expect_group": "sanskrit"}
 {"q": "Jak Hanumán najde Sítu v ašókovém háji v Sundarakándě?", "expect_work": "Rāmāyaṇa 5 — Sundarakāṇḍa", "expect_group": "sanskrit"}
 {"q": "Jak Válmíki začíná Rámájanu otázkou na Náradu?", "expect_work": "Rāmāyaṇa 1 — Bālakāṇḍa", "expect_group": "sanskrit"}
+{"q": "Jak Genesis v hebrejském originále popisuje první den stvoření?", "expect_work": "בראשית (Gen)", "expect_group": "bible"}
+{"q": "Co říká Žalm 23 o Hospodinu jako pastýři?", "expect_work": "תהלים (Ps)", "expect_group": "bible"}
+{"q": "Co říká Kazatel o marnosti všeho lidského pachtění?", "expect_work": "קהלת (Eccl)", "expect_group": "bible"}
+{"q": "Co učí Tóra o sobotním odpočinku?", "expect_group": "bible"}
