@@ -37,6 +37,25 @@ def fold(text: str) -> str:
 # („v Therígáthě", „Milindovy otázky"), takže „therigath" trefí obojí.
 # Alias se hledá od hranice slova, takže kmen nechytá vnitřek jiného slova.
 
+MBH_TRANSLATION = tuple(
+    f"Mahábhárata {i:02d} — {name}" for i, name in enumerate(
+        ["Ádiparva", "Sabháparva", "Vanaparva", "Virátaparva",
+         "Udjógaparva", "Bhíšmaparva", "Drónaparva", "Karnaparva",
+         "Šaljaparva", "Sauptikaparva", "Stríparva", "Šántiparva",
+         "Anušásanaparva", "Ášvamédhikaparva", "Ášramavásikaparva",
+         "Mausalaparva", "Maháprasthánikaparva", "Svargáróhanaparva"], 1)
+)
+MBH_ORIGINAL = tuple(
+    f"Mahābhārata {i:02d} — {name}" for i, name in enumerate(
+        ["Ādiparvan", "Sabhāparvan", "Āraṇyakaparvan", "Virāṭaparvan", "Udyogaparvan", "Bhīṣmaparvan",
+         "Droṇaparvan", "Karṇaparvan", "Śalyaparvan", "Sauptikaparvan", "Strīparvan", "Śāntiparvan",
+         "Anuśāsanaparvan", "Āśvamedhikaparvan", "Āśramavāsikaparvan", "Mausalaparvan", "Mahāprasthānikaparvan", "Svargārohaṇaparvan"], 1)
+)
+
+RAMAYANA = tuple(f"Rāmāyaṇa {i} — {name}" for i, name in enumerate(
+    ["Bālakāṇḍa", "Ayodhyākāṇḍa", "Araṇyakāṇḍa", "Kiṣkindhākāṇḍa",
+     "Sundarakāṇḍa", "Yuddhakāṇḍa", "Uttarakāṇḍa"], 1))
+
 ALIASES: dict[str, tuple[str, ...]] = {
     # --- čínská tradice ---
     "tao te ting": ("dao de jing",),
@@ -100,37 +119,43 @@ ALIASES: dict[str, tuple[str, ...]] = {
                  "Paṭṭhānapāḷi 1", "Paṭṭhānapāḷi 2", "Paṭṭhānapāḷi 3",
                  "Paṭṭhānapāḷi 4", "Paṭṭhānapāḷi 5"),
     # --- sanskrt ---
-    "mahabharat": tuple(
-        f"Mahábhárata {i:02d} — {name}" for i, name in enumerate(
-            ["Ádiparva", "Sabháparva", "Vanaparva", "Virátaparva",
-             "Udjógaparva", "Bhíšmaparva", "Drónaparva", "Karnaparva",
-             "Šaljaparva", "Sauptikaparva", "Stríparva", "Šántiparva",
-             "Anušásanaparva", "Ášvamédhikaparva", "Ášramavásikaparva",
-             "Mausalaparva", "Maháprasthánikaparva", "Svargáróhanaparva"], 1)
-    ),
-    "adiparv": ("Mahábhárata 01 — Ádiparva",),
-    "sabhaparv": ("Mahábhárata 02 — Sabháparva",),
-    "vanaparv": ("Mahábhárata 03 — Vanaparva",),
-    "virataparv": ("Mahábhárata 04 — Virátaparva",),
-    "udjogaparv": ("Mahábhárata 05 — Udjógaparva",),
-    "bhismaparv": ("Mahábhárata 06 — Bhíšmaparva",),
-    "dronaparv": ("Mahábhárata 07 — Drónaparva",),
-    "karnaparv": ("Mahábhárata 08 — Karnaparva",),
-    "saljaparv": ("Mahábhárata 09 — Šaljaparva",),
-    "sauptikaparv": ("Mahábhárata 10 — Sauptikaparva",),
-    "striparv": ("Mahábhárata 11 — Stríparva",),
-    "santiparv": ("Mahábhárata 12 — Šántiparva",),
-    "anusasanaparv": ("Mahábhárata 13 — Anušásanaparva",),
-    "asvamedhikaparv": ("Mahábhárata 14 — Ášvamédhikaparva",),
-    "asramavasikaparv": ("Mahábhárata 15 — Ášramavásikaparva",),
-    "mausalaparv": ("Mahábhárata 16 — Mausalaparva",),
-    "mahaprasthanikaparv": ("Mahábhárata 17 — Maháprasthánikaparva",),
-    "svargarohanaparv": ("Mahábhárata 18 — Svargáróhanaparva",),
-    # Bhagavadgíta je zpěv uvnitř Bhíšmaparvy — vlastní dílo v korpusu není
-    "bhagavadgit": ("Mahábhárata 06 — Bhíšmaparva",),
-    "bhagavad git": ("Mahábhárata 06 — Bhíšmaparva",),
-    "rigved": ("rigveda complete sanskrit",),
-    "rgved": ("rigveda complete sanskrit",),
+    # Mahábhárata: originál z GRETIL (IAST) i Ganguliho překlad, dokud se nesmaže
+    "mahabharat": tuple(MBH_TRANSLATION) + tuple(MBH_ORIGINAL),
+    "adiparv": (MBH_TRANSLATION[0], MBH_ORIGINAL[0]),
+    "sabhaparv": (MBH_TRANSLATION[1], MBH_ORIGINAL[1]),
+    "vanaparv": (MBH_TRANSLATION[2], MBH_ORIGINAL[2]),
+    "virataparv": (MBH_TRANSLATION[3], MBH_ORIGINAL[3]),
+    "udjogaparv": (MBH_TRANSLATION[4], MBH_ORIGINAL[4]),
+    "bhismaparv": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
+    "dronaparv": (MBH_TRANSLATION[6], MBH_ORIGINAL[6]),
+    "karnaparv": (MBH_TRANSLATION[7], MBH_ORIGINAL[7]),
+    "saljaparv": (MBH_TRANSLATION[8], MBH_ORIGINAL[8]),
+    "sauptikaparv": (MBH_TRANSLATION[9], MBH_ORIGINAL[9]),
+    "striparv": (MBH_TRANSLATION[10], MBH_ORIGINAL[10]),
+    "santiparv": (MBH_TRANSLATION[11], MBH_ORIGINAL[11]),
+    "anusasanaparv": (MBH_TRANSLATION[12], MBH_ORIGINAL[12]),
+    "asvamedhikaparv": (MBH_TRANSLATION[13], MBH_ORIGINAL[13]),
+    "asramavasikaparv": (MBH_TRANSLATION[14], MBH_ORIGINAL[14]),
+    "mausalaparv": (MBH_TRANSLATION[15], MBH_ORIGINAL[15]),
+    "mahaprasthanikaparv": (MBH_TRANSLATION[16], MBH_ORIGINAL[16]),
+    "svargarohanaparv": (MBH_TRANSLATION[17], MBH_ORIGINAL[17]),
+    # Bhagavadgíta je zpěv uvnitř Bhíšmaparvy (6.23–40) — vlastní dílo v korpusu není
+    "bhagavadgit": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
+    "bhagavad git": (MBH_TRANSLATION[5], MBH_ORIGINAL[5]),
+    # Rámájana: originál z GRETIL
+    "ramajan": RAMAYANA, "ramayan": RAMAYANA,
+    "balakand": (RAMAYANA[0],),
+    "ajodhjakand": (RAMAYANA[1],),
+    "ayodhyakand": (RAMAYANA[1],),
+    "aranjakand": (RAMAYANA[2],),
+    "aranyakand": (RAMAYANA[2],),
+    "kiskindhakand": (RAMAYANA[3],),
+    "sundarakand": (RAMAYANA[4],),
+    "juddhakand": (RAMAYANA[5],),
+    "yuddhakand": (RAMAYANA[5],),
+    "uttarakand": (RAMAYANA[6],),
+    "rigved": ("rigveda complete sanskrit", "Ṛgveda-Saṃhitā"),
+    "rgved": ("rigveda complete sanskrit", "Ṛgveda-Saṃhitā"),
     # --- evropská tradice ---
     "beowulf": ("Beowulf", "Beowulf: An Anglo-Saxon Epic Poem"),
     "edd": ("The poetic Edda",

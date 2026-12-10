@@ -135,3 +135,77 @@ def test_adapter_dir_files_are_not_ingested_twice():
     prefixes = ib.adapter_dirs(entries)
     assert "chinese/kanripo/KR1/KR1_001.txt".startswith(prefixes)
     assert not "chinese/kanripo/KR10/KR10_001.txt".startswith(prefixes)
+
+
+# --- GRETIL -------------------------------------------------------------------
+
+from sources import gretil  # noqa: E402
+
+GR = Path(__file__).parent / "fixtures" / "gretil"
+
+
+def test_gretil_mbh_keeps_only_critical_text():
+    html = (GR / "mbh_sample_u.htm").read_text(encoding="utf-8")
+    rows = list(gretil.mbh_lines(html))
+    texts = [r[4] for r in rows]
+    # hvězdičkové pasáže (*) a dodatky (@), i ve formátu knihy 10 s '<>'
+    assert not any("dhanyo vo 'smy" in t or "dadāha bhagavān" in t or "...." in t for t in texts)
+    # kniha 10 má místo tabulátoru '<>' a do textu se dostane
+    assert (10, 1, 1, "a", "tatas te sahitā vīrāḥ prayātā dakṣiṇāmukhāḥ") in rows
+    # rozbitý ref bez '*'/'@' (03,062.017010_0000) se taky vynechá
+    assert "bṛhadaśva uvāca" not in texts
+    assert "<" not in "".join(texts)
+
+
+def test_gretil_mbh_chapter_verses_and_speakers(tmp_path):
+    html = (GR / "mbh_sample_u.htm").read_text(encoding="utf-8")
+    bhg = "\n".join(line for line in html.splitlines() if line.startswith("06,"))
+    f = tmp_path / "mbh_06.txt"
+    f.write_text(gretil.mbh_txt(bhg, 6, "0" * 40), encoding="utf-8")
+    chs = gretil.extract(f, {"source": {"adapter": "gretil", "format": "mbh"}})
+    assert [(c.ref, c.heading) for c in chs] == [("25", "adhyāya 25")]
+    assert chs[0].text.split("\n") == [
+        "arjuna uvāca",
+        "jyāyasī cet karmaṇas te matā buddhir janārdana tat kiṃ karmaṇi ghore māṃ niyojayasi keśava ‖ 1",
+        "vyāmiśreṇaiva vākyena buddhiṃ mohayasīva me tad ekaṃ vada niścitya yena śreyo 'ham āpnuyām ‖ 2",
+        "śrībhagavān uvāca",
+        "loke 'smin dvividhā niṣṭhā purā proktā mayānagha jñānayogena sāṃkhyānāṃ karmayogena yoginām ‖ 3",
+        "na karmaṇām anārambhān naiṣkarmyaṃ puruṣo 'śnute na ca saṃnyasanād eva siddhiṃ samadhigacchati ‖ 4",
+    ]
+
+
+def test_gretil_tei_rigveda_suktas_without_accents():
+    src = {"format": "tei", "chapter_div": "sūkta", "strip_orig": True}
+    chs = gretil.extract(GR / "sa_Rgveda-sample.xml", {"source": src})
+    assert [(c.ref, c.heading) for c in chs] == [
+        ("1.1", "maṇḍala 1, sūkta 1"), ("1.2", "maṇḍala 1, sūkta 2"), ("10.191", "maṇḍala 10, sūkta 191")]
+    first = chs[0].text.split("\n")[0]
+    assert first == "agnim īḻe purohitaṁ yajñasya devam ṛtvijam | hotāraṁ ratnadhātamam || 1"
+    assert "̱" not in chs[0].text and "̍" not in chs[0].text   # védské přízvuky pryč
+    accented = gretil.extract(GR / "sa_Rgveda-sample.xml", {"source": dict(src, strip_orig=False)})
+    assert "̱" in accented[0].text
+
+
+def test_gretil_tei_ramayana_sargas_from_ids():
+    src = {"format": "tei", "chapter_id_re": r"^R_\d+\.(\d+)\.", "chapter_name": "sarga"}
+    chs = gretil.extract(GR / "sa_rAmAyaNa_5-sample.xml", {"source": src})
+    assert [(c.ref, c.heading) for c in chs] == [("1", "sarga 1"), ("15", "sarga 15")]
+    # strofa se třemi řádky (zdvojené xml:id 5.015.024cd ve zdroji) zůstane celá
+    v24 = [ln for ln in chs[1].text.split("\n") if ln.endswith("‖ 24")]
+    assert v24 and "latām akusumām iva" in v24[0] and "aśokavanikāmadhye" in v24[0]
+    assert all(ln.endswith(("‖ 1", "‖ 2", "‖ 3")) for ln in chs[0].text.split("\n"))
+
+
+def test_gretil_split_tei_keeps_header(tmp_path):
+    out = gretil.split_tei(GR / "sa_rAmAyaNa_5-sample.xml", "kāṇḍa", tmp_path)
+    assert [f.name for f in out] == ["sa_rAmAyaNa_5-sample_5.xml"]
+    txt = out[0].read_text(encoding="utf-8")
+    assert "<teiHeader" in txt and 'type="kāṇḍa"' in txt
+
+
+def test_registry_gretil_works():
+    works = ib.load_works(Path(__file__).parent.parent / "registry")
+    mbh = [w for w in works if w.startswith("sa.mahabharata")]
+    assert len(mbh) == 18 and all(works[w]["lang_corpus"] == "sa" for w in mbh)
+    assert [works[f"sa.ram{i}"]["source"]["adapter"] for i in range(1, 8)] == ["gretil"] * 7
+    assert works["sa.rigveda"]["source"]["strip_orig"] is True
