@@ -1,0 +1,43 @@
+# Novověká filozofie v latinském originále: Descartes a Spinoza (The Latin Library).
+# Části značí '##' vložené při převodu z HTML (detektor md_heading).
+
+lat.descartes.meditationes:
+  path: european_philosophy/latin/descartes_meditationes.txt
+  group: european_philosophy
+  work_legacy: Meditationes de prima philosophia
+  title: Meditationes de prima philosophia
+  name_cs: Meditace o první filozofii (latinský originál)
+  subgroup: novoveka_filozofie
+  author: René Descartes
+  author_cs: René Descartes
+  lang_original: lat
+  lang_corpus: lat
+  form: traktat
+  period: 1641
+  edition: The Latin Library (text 1641/1642)
+  priority: 1
+  aliases:
+  - meditace
+  - meditationes
+  chapters:
+    detector: md_heading
+lat.spinoza.ethica:
+  path: european_philosophy/latin/spinoza_ethica.txt
+  group: european_philosophy
+  work_legacy: Ethica ordine geometrico demonstrata
+  title: Ethica ordine geometrico demonstrata
+  name_cs: Etika (latinský originál)
+  subgroup: novoveka_filozofie
+  author: Benedictus de Spinoza
+  author_cs: Baruch Spinoza
+  lang_original: lat
+  lang_corpus: lat
+  form: traktat
+  period: 1677
+  edition: The Latin Library (Opera posthuma 1677)
+  priority: 1
+  aliases:
+  - etika
+  - ethica
+  chapters:
+    detector: md_heading
