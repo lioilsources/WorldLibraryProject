@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Výřez z DTA kant_pvernunft_1788 (CC BY-SA 4.0), zkrácený; struktura a značkování beze změny. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader><fileDesc><titleStmt><title type="main">Critik der practiſchen Vernunft</title></titleStmt></fileDesc></teiHeader>
+<text>
+<front>
+<titlePage><docTitle><titlePart>Critik der practiſchen Vernunft</titlePart></docTitle></titlePage>
+<div type="dedication"><p>Sr. Excellenz</p></div>
+<div type="contents" n="1"><head>Inhalt.</head><p>Vorrede … 3</p></div>
+<div n="1"><head><hi rendition="#b">Vorrede.</hi></head><lb/>
+<p>Warum dieſe Critik nicht eine Critik der <hi rendition="#fr">reinen</hi> practi-<lb/>
+ſchen, ſondern ſchlechthin der practiſchen Vernunft uͤber-<lb/>
+<fw type="catch" place="bottom">haupt</fw><lb/>
+<pb n="4" facs="#f0012"/>
+<fw type="header" place="top">Vorrede.</fw><lb/>
+haupt betitelt wird<note place="foot" n="*)">Man vergleiche die Einleitung.</note>, zeigt der Augenſchein.</p>
+</div>
+</front>
+<body>
+<div n="1"><head>Einleitung.<lb/>Von der Idee einer Critik<lb/>der practiſchen Vernunft.</head><lb/>
+<p>„Der theoretiſche Gebrauch der Vernunft beſchaͤff-<lb/>„tigte ſich mit Gegenſtaͤnden.</p>
+</div>
+<div n="1"><head>Erſter Theil. Elementarlehre.</head>
+<p>Einleitender Satz des Theils.</p>
+<div n="2"><head>Erſtes Buch. Die Analytik.</head>
+<div n="3"><head>§. 1. Erklaͤrung.</head><p>Practiſche Grundſaͤtze ſind Saͤtze.</p></div>
+<div n="3"><head>§. 2. Lehrſatz I.</head><p>Alle practiſche Principien ſind empiriſch.</p></div>
+</div>
+<div n="2"><head>Zweytes Buch. Dialectik.</head><p>Die reine Vernunft hat jederzeit ihre Dialectik.</p></div>
+</div>
+</body>
+<back><div type="corrigenda"><p>Druckfehler.</p></div></back>
+</text>
+</TEI>

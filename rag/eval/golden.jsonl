@@ -34,3 +34,6 @@
 {"q": "Jak zní první hymnus Rgvédu k Agnimu (agnim īḻe purohitaṁ)?", "expect_work": "Ṛgveda-Saṃhitā", "expect_group": "sanskrit"}
 {"q": "Jak Hanumán najde Sítu v ašókovém háji v Sundarakándě?", "expect_work": "Rāmāyaṇa 5 — Sundarakāṇḍa", "expect_group": "sanskrit"}
 {"q": "Jak Válmíki začíná Rámájanu otázkou na Náradu?", "expect_work": "Rāmāyaṇa 1 — Bālakāṇḍa", "expect_group": "sanskrit"}
+{"q": "Jak Kant v Kritice čistého rozumu rozlišuje analytické a syntetické soudy?", "expect_work": "Kant — Critik der reinen Vernunft (1781)", "expect_group": "european_philosophy"}
+{"q": "Co je podle Kanta osvícenství a proč je nesvéprávnost zaviněná?", "expect_work": "Kant — Beantwortung der Frage. Was ist Aufklärung? (1784)", "expect_group": "european_philosophy"}
+{"q": "Jak Kant v Kritice soudnosti vymezuje vznešené?", "expect_work": "Kant — Critik der Urtheilskraft (1790)", "expect_group": "european_philosophy"}
