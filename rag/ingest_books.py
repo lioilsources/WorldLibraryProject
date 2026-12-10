@@ -83,6 +83,7 @@ EXCLUDE_PATH_MARKERS = (
     "maya/",                     # kodexy = obrazová faksimile
     "sanskrit/ramayana",         # skeny bez použitelné textové vrstvy — čeká na OCR / GRETIL
     "greek_latin/perseus",       # Perseus jde přes TEI parser, ne přes rglob TXT/PDF
+    "greek_latin/first1k",       # First1KGreek taky přes TEI parser (ingest_perseus)
 )
 
 MAHA_PARVY = {
@@ -406,15 +407,21 @@ def ingest_adapter(path: Path, rel: Path, entry: dict, writer: Writer, created_a
     return emit_work(writer, entry, chapter_texts, created_at, nfc(str(rel)))
 
 
-def ingest_perseus(root: Path, overrides: dict, writer: Writer, created_at: str, stats: dict, groups: set[str], verbose: bool):
+def ingest_perseus(root: Path, overrides: dict, writer: Writer, created_at: str, stats: dict, groups: set[str], verbose: bool,
+                   seen: set[str] | None = None):
+    """CTS/TEI repo (Perseus, First1KGreek). `seen`: work_id už vydaná dřív — přeskočí se (Perseus má přednost)."""
     import sources
 
     pt = sources.get("perseus")
     works = pt.scan_works(root)
     if not works:
-        print("POZOR: Perseus nenalezen v", root, file=sys.stderr)
+        print("POZOR: TEI korpus nenalezen v", root, file=sys.stderr)
         return
+    seen = set() if seen is None else seen
     for w in works:
+        if w.work_id in seen:
+            continue
+        seen.add(w.work_id)
         entry = {
             "id": w.work_id, "group": "greek_latin", "subgroup": w.subgroup, "title": w.title,
             "author": w.author, "lang_original": w.lang, "lang_corpus": w.lang, "edition": w.edition_desc,
@@ -528,7 +535,9 @@ def main() -> int:
                   f"{adapter_name(entry)}:{nfc(str(rel))[-40:]}")
 
     if args.perseus and (not groups or "greek_latin" in groups):
-        ingest_perseus(root / "greek_latin" / "perseus", overrides, writer, created_at, stats, groups, not args.quiet)
+        seen: set[str] = set()
+        for corpus in ("perseus", "first1k"):  # First1KGreek doplňuje, co Perseus nemá (LXX, Aristotelés, Plótínos…)
+            ingest_perseus(root / "greek_latin" / corpus, overrides, writer, created_at, stats, groups, not args.quiet, seen)
 
     writer.close()
     c = writer.counts
