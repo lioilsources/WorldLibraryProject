@@ -1,0 +1,154 @@
+# Německá filozofie z Deutsches Textarchiv (adaptér dta, rag/sources/dta.py).
+# První vydání v TEI P5, pravopis vydání; tiskové znaky (ſ, aͤ, ꝛ) převádí
+# adaptér. Nahrazuje frakturová PDF (european_philosophy/kant/kant_vol*.pdf),
+# která ingest vyřazuje. Kant z korpora.org (akademické vydání) do korpusu
+# nesmí: tamní podmínky zakazují další šíření textů.
+
+de.kant_kritik_rv:
+  path: european_philosophy/kant/dta/kant_rvernunft_1781.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Critik der reinen Vernunft (1781)
+  title: Critik der reinen Vernunft
+  name_cs: Kant — Kritika čistého rozumu (1781)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1781'
+  edition: 'první vydání (A), Riga: Hartknoch 1781; Deutsches Textarchiv kant_rvernunft_1781, balík
+    dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA uvádějí CC BY-NC 3.0)'
+  priority: 1
+  aliases:
+  - kant
+  - kritik der reinen
+  - cisteho rozumu
+  source:
+    adapter: dta
+    id: kant_rvernunft_1781
+
+de.kant_kritik_pv:
+  path: european_philosophy/kant/dta/kant_pvernunft_1788.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Critik der practischen Vernunft (1788)
+  title: Critik der practischen Vernunft
+  name_cs: Kant — Kritika praktického rozumu (1788)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1788'
+  edition: 'první vydání, Riga: Hartknoch 1788; Deutsches Textarchiv kant_pvernunft_1788, balík
+    dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA uvádějí CC BY-NC 3.0)'
+  priority: 1
+  aliases:
+  - kant
+  - praktischen vernunft
+  - practischen vernunft
+  - praktickeho rozumu
+  source:
+    adapter: dta
+    id: kant_pvernunft_1788
+
+de.kant_kritik_uk:
+  path: european_philosophy/kant/dta/kant_urtheilskraft_1790.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Critik der Urtheilskraft (1790)
+  title: Critik der Urtheilskraft
+  name_cs: Kant — Kritika soudnosti (1790)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1790'
+  edition: 'první vydání, Berlin und Libau: Lagarde und Friederich 1790; Deutsches Textarchiv
+    kant_urtheilskraft_1790, balík dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA
+    uvádějí CC BY-NC 3.0)'
+  priority: 1
+  aliases:
+  - kant
+  - urteilskraft
+  - urtheilskraft
+  - kritika soudnosti
+  - kritiky soudnosti
+  source:
+    adapter: dta
+    id: kant_urtheilskraft_1790
+
+de.kant_aufklaerung:
+  path: european_philosophy/kant/dta/kant_aufklaerung_1784.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Beantwortung der Frage. Was ist Aufklärung? (1784)
+  title: 'Beantwortung der Frage: Was ist Aufklärung?'
+  name_cs: Kant — Odpověď na otázku, co je osvícenství (1784)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1784'
+  edition: 'Berlinische Monatsschrift 4 (1784), prosinec; Deutsches Textarchiv kant_aufklaerung_1784,
+    balík dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA uvádějí CC BY-NC 3.0)'
+  priority: 1
+  aliases:
+  - kant
+  - was ist aufklarung
+  - co je osvicenstvi
+  source:
+    adapter: dta
+    id: kant_aufklaerung_1784
+
+de.kant_naturgeschichte:
+  path: european_philosophy/kant/dta/kant_naturgeschichte_1755.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Allgemeine Naturgeschichte und Theorie des Himmels (1755)
+  title: Allgemeine Naturgeschichte und Theorie des Himmels
+  name_cs: Kant — Obecné dějiny přírody a teorie nebes (1755)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1755'
+  edition: 'první vydání, Königsberg und Leipzig: Petersen 1755; Deutsches Textarchiv
+    kant_naturgeschichte_1755, balík dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA
+    uvádějí CC BY-NC 3.0)'
+  priority: 2
+  aliases:
+  - kant
+  - theorie des himmels
+  - teorie nebes
+  source:
+    adapter: dta
+    id: kant_naturgeschichte_1755
+
+de.kant_paedagogik:
+  path: european_philosophy/kant/dta/kant_paedagogik_1803.TEI-P5.xml
+  group: european_philosophy
+  subgroup: kant
+  work_legacy: Kant — Über Pädagogik (1803)
+  title: Über Pädagogik
+  name_cs: Kant — O pedagogice (1803)
+  author: Immanuel Kant
+  author_cs: Immanuel Kant
+  lang_original: de
+  lang_corpus: de
+  form: traktat
+  period: '1803'
+  edition: 'první vydání, ed. Friedrich Theodor Rink, Königsberg: Nicolovius 1803; Deutsches Textarchiv
+    kant_paedagogik_1803, balík dta_komplett_wissenschaft_2026-02-10; CC BY-SA 4.0 (metadata DTA
+    uvádějí CC BY-NC 3.0)'
+  priority: 2
+  aliases:
+  - kant
+  - uber padagogik
+  source:
+    adapter: dta
+    id: kant_paedagogik_1803

@@ -209,3 +209,50 @@ def test_registry_gretil_works():
     assert len(mbh) == 18 and all(works[w]["lang_corpus"] == "sa" for w in mbh)
     assert [works[f"sa.ram{i}"]["source"]["adapter"] for i in range(1, 8)] == ["gretil"] * 7
     assert works["sa.rigveda"]["source"]["strip_orig"] is True
+
+
+# --- Deutsches Textarchiv ---------------------------------------------------
+
+from sources import dta  # noqa: E402
+
+DTA = Path(__file__).parent / "fixtures" / "dta" / "kant_sample.TEI-P5.xml"
+
+
+def test_dta_small_divs_stay_whole():
+    chs = dta.extract(DTA, {})
+    assert [(c.ref, c.heading) for c in chs] == [
+        ("1", "Zueignung"),
+        ("2", "Vorrede."),
+        ("3", "Einleitung. Von der Idee einer Critik der practischen Vernunft."),
+        ("4", "Erster Theil. Elementarlehre."),
+    ]
+    # obsah a errata pryč, celý díl včetně podkapitol v jedné kapitole
+    assert all("Inhalt" not in c.text and "Druckfehler" not in c.text for c in chs)
+    assert "Analytik" in chs[3].text and "Dialectik" in chs[3].text
+
+
+def test_dta_text_joins_lines_and_drops_page_furniture():
+    vorrede = dta.extract(DTA, {})[1].text
+    assert vorrede.split("\n") == [
+        "Vorrede.",
+        "Warum diese Critik nicht eine Critik der reinen practischen, sondern schlechthin der practischen "
+        "Vernunft überhaupt betitelt wird [Man vergleiche die Einleitung.] , zeigt der Augenschein.",
+    ]
+    einleitung = dta.extract(DTA, {})[2].text
+    assert "beschäfftigte sich" in einleitung          # spojovník + „ na začátku dalšího řádku
+    raw = dta.extract(DTA, {"source": {"glyphs": False}})[2].text
+    assert "beſchaͤfftigte" in raw
+
+
+def test_dta_large_div_splits_into_subdivs_with_intro():
+    chs = dta.extract(DTA, {"source": {"max_chars": 200}})
+    part = [(c.ref, c.heading, c.level, c.parent_ref) for c in chs if c.ref.startswith("4")]
+    assert part == [
+        ("4.0", "Erster Theil. Elementarlehre.", 2, "4"),
+        ("4.1", "Erstes Buch. Die Analytik.", 2, "4"),
+        ("4.2", "Zweytes Buch. Dialectik.", 2, "4"),
+    ]
+    intro = next(c for c in chs if c.ref == "4.0").text
+    assert intro == "Einleitender Satz des Theils."
+    smaller = dta.extract(DTA, {"source": {"max_chars": 100}})
+    assert [c.ref for c in smaller if c.ref.startswith("4.1")] == ["4.1.1", "4.1.2"]

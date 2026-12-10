@@ -39,6 +39,7 @@ ADAPTERS = {
     "tanzil": "sources.tanzil",
     "kanripo": "sources.kanripo",
     "gretil": "sources.gretil",
+    "dta": "sources.dta",
 }
 
 
