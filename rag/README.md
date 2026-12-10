@@ -276,8 +276,10 @@ jen 3,8 GB RAM a index se jí stránkoval ze swapu.
 - **Adaptéry zdrojů** (`sources/`): strukturovaný originál (TEI, číslované verše) → kapitoly
   bez detektoru. Dílo ho zapne `source: {adapter: <jméno>}` v registru; adaptér má
   `extract(file, entry)`, volitelně `scan_works(root)` a příznak `CLEAN` (False = text jde do
-  korpusu doslova, jen NFC). Dnes `perseus` (obal nad `perseus_tei.py`) a `tanzil` (Korán, súra =
-  kapitola, verše se značkou ﴿n﴾). Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
+  korpusu doslova, jen NFC). Dnes `perseus` (obal nad `perseus_tei.py`), `tanzil` (Korán, súra =
+  kapitola, verše se značkou ﴿n﴾), `kanripo` (čínská klasika, org-mode) a `gretil` (sanskrt v IAST:
+  TEI s kapitolou podle typu divu nebo podle `xml:id`, Mahábhárata BORI z HTML jen kritický text;
+  strofa na řádek s číslem `‖ n`). Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
   na fixtuře v `tests/fixtures/<zdroj>/`.
 - **Kapitoly** (`chapters.py`): detektory per tradice (čínské 第…章, pálijské vagga › sutta,
   Mahábhárata SECTION, Gutenberg CHAPTER s obsahem, Hegel z osnovy PDF, Rgvéd HYMN, PDF bookmarks

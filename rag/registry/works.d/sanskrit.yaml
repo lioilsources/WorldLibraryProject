@@ -1,0 +1,648 @@
+# Sanskrt z GRETIL (adaptér gretil, rag/sources/gretil.py). IAST věrně zdroji.
+# Mahábhárata v kritické edici BORI nahrazuje Ganguliho anglický překlad
+# (sa.mbh01–18), Rgvéda v Aufrechtově edici Griffithův překlad.
+
+sa.mahabharata01:
+  path: sanskrit/mahabharata/gretil/mbh_01.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 01 — Ādiparvan
+  title: Mahābhārata 01 — Ādiparvan
+  name_cs: Mahábhárata 01 — Ádiparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - adiparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata02:
+  path: sanskrit/mahabharata/gretil/mbh_02.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 02 — Sabhāparvan
+  title: Mahābhārata 02 — Sabhāparvan
+  name_cs: Mahábhárata 02 — Sabháparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - sabhaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata03:
+  path: sanskrit/mahabharata/gretil/mbh_03.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 03 — Āraṇyakaparvan
+  title: Mahābhārata 03 — Āraṇyakaparvan
+  name_cs: Mahábhárata 03 — Vanaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - vanaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata04:
+  path: sanskrit/mahabharata/gretil/mbh_04.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 04 — Virāṭaparvan
+  title: Mahābhārata 04 — Virāṭaparvan
+  name_cs: Mahábhárata 04 — Virátaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - virataparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata05:
+  path: sanskrit/mahabharata/gretil/mbh_05.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 05 — Udyogaparvan
+  title: Mahābhārata 05 — Udyogaparvan
+  name_cs: Mahábhárata 05 — Udjógaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - udjogaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata06:
+  path: sanskrit/mahabharata/gretil/mbh_06.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 06 — Bhīṣmaparvan
+  title: Mahābhārata 06 — Bhīṣmaparvan
+  name_cs: Mahábhárata 06 — Bhíšmaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - bhagavad git
+  - bhagavadgit
+  - bhismaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata07:
+  path: sanskrit/mahabharata/gretil/mbh_07.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 07 — Droṇaparvan
+  title: Mahābhārata 07 — Droṇaparvan
+  name_cs: Mahábhárata 07 — Drónaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - dronaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata08:
+  path: sanskrit/mahabharata/gretil/mbh_08.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 08 — Karṇaparvan
+  title: Mahābhārata 08 — Karṇaparvan
+  name_cs: Mahábhárata 08 — Karnaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - karnaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata09:
+  path: sanskrit/mahabharata/gretil/mbh_09.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 09 — Śalyaparvan
+  title: Mahābhārata 09 — Śalyaparvan
+  name_cs: Mahábhárata 09 — Šaljaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - saljaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata10:
+  path: sanskrit/mahabharata/gretil/mbh_10.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 10 — Sauptikaparvan
+  title: Mahābhārata 10 — Sauptikaparvan
+  name_cs: Mahábhárata 10 — Sauptikaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - sauptikaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata11:
+  path: sanskrit/mahabharata/gretil/mbh_11.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 11 — Strīparvan
+  title: Mahābhārata 11 — Strīparvan
+  name_cs: Mahábhárata 11 — Stríparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - striparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata12:
+  path: sanskrit/mahabharata/gretil/mbh_12.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 12 — Śāntiparvan
+  title: Mahābhārata 12 — Śāntiparvan
+  name_cs: Mahábhárata 12 — Šántiparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - santiparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata13:
+  path: sanskrit/mahabharata/gretil/mbh_13.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 13 — Anuśāsanaparvan
+  title: Mahābhārata 13 — Anuśāsanaparvan
+  name_cs: Mahábhárata 13 — Anušásanaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - anusasanaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata14:
+  path: sanskrit/mahabharata/gretil/mbh_14.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 14 — Āśvamedhikaparvan
+  title: Mahābhārata 14 — Āśvamedhikaparvan
+  name_cs: Mahábhárata 14 — Ášvamédhikaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - asvamedhikaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata15:
+  path: sanskrit/mahabharata/gretil/mbh_15.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 15 — Āśramavāsikaparvan
+  title: Mahābhārata 15 — Āśramavāsikaparvan
+  name_cs: Mahábhárata 15 — Ášramavásikaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - asramavasikaparv
+  - mahabharat
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata16:
+  path: sanskrit/mahabharata/gretil/mbh_16.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 16 — Mausalaparvan
+  title: Mahābhārata 16 — Mausalaparvan
+  name_cs: Mahábhárata 16 — Mausalaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - mausalaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata17:
+  path: sanskrit/mahabharata/gretil/mbh_17.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 17 — Mahāprasthānikaparvan
+  title: Mahābhārata 17 — Mahāprasthānikaparvan
+  name_cs: Mahábhárata 17 — Maháprasthánikaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - mahaprasthanikaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.mahabharata18:
+  path: sanskrit/mahabharata/gretil/mbh_18.txt
+  group: sanskrit
+  subgroup: mahabharata
+  work_legacy: Mahābhārata 18 — Svargārohaṇaparvan
+  title: Mahābhārata 18 — Svargārohaṇaparvan
+  name_cs: Mahábhárata 18 — Svargáróhanaparva (originál)
+  author: Vyāsa (tradiční připsání)
+  author_cs: Vjása
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 4. stol. př. n. l. – 4. stol. n. l.
+  edition: 'kritická edice Bhandarkar Oriental Research Institute (Pune 1933–1966), elektronický text © BORI 1999
+    (Muneo Tokunaga et al., revize John Smith); GRETIL-mirror @ 0baf718d8e45, jen kritický text bez hvězdičkových
+    pasáží a dodatků; GRETIL: jen pro referenční účely'
+  priority: 1
+  aliases:
+  - mahabharat
+  - svargarohanaparv
+  source:
+    adapter: gretil
+    format: mbh
+
+sa.rigveda:
+  path: sanskrit/vedy/gretil/sa_Rgveda-edAufrecht.xml
+  group: sanskrit
+  work_legacy: Ṛgveda-Saṃhitā
+  title: Ṛgveda-Saṃhitā
+  name_cs: Rgvéd (originál)
+  author: anonym (ršiové)
+  lang_original: sa
+  lang_corpus: sa
+  form: hymnus
+  period: 1500–1200 př. n. l.
+  edition: Theodor Aufrecht, Die Hymnen des Rigveda, Bonn 1877; data entry Barend A. van Nooten a Gary B. Holland,
+    revize Detlef Eichler; GRETIL-mirror @ 0baf718d8e45, CC BY-NC-SA 4.0; védské přízvuky (<orig>) vynechány
+  priority: 1
+  aliases:
+  - rgved
+  - rigved
+  source:
+    adapter: gretil
+    format: tei
+    chapter_div: sūkta
+    strip_orig: true
+
+# Rámájana z GRETIL TEI (kritická edice Baroda), rozdělená při stažení na soubor
+# na kándu (fetch-tei --split kāṇḍa); kapitola = sarga (číslo jen v xml:id strofy).
+
+sa.ram1:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_1.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 1 — Bālakāṇḍa
+  title: Rāmāyaṇa 1 — Bālakāṇḍa
+  name_cs: Rámájana 1 — Bálakánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - balakand
+  - ramajan
+  - ramayan
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram2:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_2.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 2 — Ayodhyākāṇḍa
+  title: Rāmāyaṇa 2 — Ayodhyākāṇḍa
+  name_cs: Rámájana 2 — Ajódhjákánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - ajodhjakand
+  - ayodhyakand
+  - ramajan
+  - ramayan
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram3:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_3.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 3 — Araṇyakāṇḍa
+  title: Rāmāyaṇa 3 — Araṇyakāṇḍa
+  name_cs: Rámájana 3 — Aranjakánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - aranjakand
+  - aranyakand
+  - ramajan
+  - ramayan
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram4:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_4.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 4 — Kiṣkindhākāṇḍa
+  title: Rāmāyaṇa 4 — Kiṣkindhākāṇḍa
+  name_cs: Rámájana 4 — Kiškindhákánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - kiskindhakand
+  - ramajan
+  - ramayan
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram5:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_5.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 5 — Sundarakāṇḍa
+  title: Rāmāyaṇa 5 — Sundarakāṇḍa
+  name_cs: Rámájana 5 — Sundarakánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - ramajan
+  - ramayan
+  - sundarakand
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram6:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_6.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 6 — Yuddhakāṇḍa
+  title: Rāmāyaṇa 6 — Yuddhakāṇḍa
+  name_cs: Rámájana 6 — Juddhakánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - juddhakand
+  - ramajan
+  - ramayan
+  - yuddhakand
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
+
+sa.ram7:
+  path: sanskrit/ramayana/gretil/sa_rAmAyaNa_7.xml
+  group: sanskrit
+  subgroup: ramayana
+  work_legacy: Rāmāyaṇa 7 — Uttarakāṇḍa
+  title: Rāmāyaṇa 7 — Uttarakāṇḍa
+  name_cs: Rámájana 7 — Uttarakánda
+  author: Vālmīki (tradiční připsání)
+  author_cs: Válmíki
+  lang_original: sa
+  lang_corpus: sa
+  form: epos
+  period: 5. stol. př. n. l. – 3. stol. n. l.
+  edition: kritická edice Oriental Institute Baroda (1960–1975); e-text Muneo Tokunaga, revize John Smith; GRETIL-mirror
+    @ 0baf718d8e45, CC BY-NC-SA 4.0
+  priority: 1
+  aliases:
+  - ramajan
+  - ramayan
+  - uttarakand
+  source:
+    adapter: gretil
+    format: tei
+    chapter_id_re: ^R_\d+\.(\d+)\.
+    chapter_name: sarga
