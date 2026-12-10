@@ -1,0 +1,746 @@
+# Hebrejská Bible: Westminster Leningrad Codex 4.20, CC BY 4.0. Original work of the
+# Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
+# Texty v downloads/bible/hebrew/wlc_txt/ jsou převedené z jeho OSIS XML:
+# '## פרק N' = kapitola, řádek = verš; bez kantilačních znamének.
+
+he.wlc01:
+  path: bible/hebrew/wlc_txt/01_Gen.txt
+  group: bible
+  work_legacy: בראשית (Gen)
+  title: בראשית
+  name_cs: Genesis (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - genesis
+  - gen
+  chapters:
+    detector: md_heading
+he.wlc02:
+  path: bible/hebrew/wlc_txt/02_Exod.txt
+  group: bible
+  work_legacy: שמות (Exod)
+  title: שמות
+  name_cs: Exodus (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - exodus
+  - exod
+  chapters:
+    detector: md_heading
+he.wlc03:
+  path: bible/hebrew/wlc_txt/03_Lev.txt
+  group: bible
+  work_legacy: ויקרא (Lev)
+  title: ויקרא
+  name_cs: Leviticus (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - leviticus
+  - lev
+  chapters:
+    detector: md_heading
+he.wlc04:
+  path: bible/hebrew/wlc_txt/04_Num.txt
+  group: bible
+  work_legacy: במדבר (Num)
+  title: במדבר
+  name_cs: Numeri (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - numeri
+  - num
+  chapters:
+    detector: md_heading
+he.wlc05:
+  path: bible/hebrew/wlc_txt/05_Deut.txt
+  group: bible
+  work_legacy: דברים (Deut)
+  title: דברים
+  name_cs: Deuteronomium (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - deuteronomium
+  - deut
+  chapters:
+    detector: md_heading
+he.wlc06:
+  path: bible/hebrew/wlc_txt/06_Josh.txt
+  group: bible
+  work_legacy: יהושע (Josh)
+  title: יהושע
+  name_cs: Jozue (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - jozue
+  - josh
+  chapters:
+    detector: md_heading
+he.wlc07:
+  path: bible/hebrew/wlc_txt/07_Judg.txt
+  group: bible
+  work_legacy: שופטים (Judg)
+  title: שופטים
+  name_cs: Kniha Soudců (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - soudců
+  - judg
+  chapters:
+    detector: md_heading
+he.wlc08:
+  path: bible/hebrew/wlc_txt/08_Ruth.txt
+  group: bible
+  work_legacy: רות (Ruth)
+  title: רות
+  name_cs: Kniha Rút (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - rút
+  - ruth
+  chapters:
+    detector: md_heading
+he.wlc09:
+  path: bible/hebrew/wlc_txt/09_1Sam.txt
+  group: bible
+  work_legacy: שמואל א (1Sam)
+  title: שמואל א
+  name_cs: První kniha Samuelova (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 1. samuelova
+  - 1sam
+  chapters:
+    detector: md_heading
+he.wlc10:
+  path: bible/hebrew/wlc_txt/10_2Sam.txt
+  group: bible
+  work_legacy: שמואל ב (2Sam)
+  title: שמואל ב
+  name_cs: Druhá kniha Samuelova (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 2. samuelova
+  - 2sam
+  chapters:
+    detector: md_heading
+he.wlc11:
+  path: bible/hebrew/wlc_txt/11_1Kgs.txt
+  group: bible
+  work_legacy: מלכים א (1Kgs)
+  title: מלכים א
+  name_cs: První kniha královská (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 1. královská
+  - 1kgs
+  chapters:
+    detector: md_heading
+he.wlc12:
+  path: bible/hebrew/wlc_txt/12_2Kgs.txt
+  group: bible
+  work_legacy: מלכים ב (2Kgs)
+  title: מלכים ב
+  name_cs: Druhá kniha královská (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 2. královská
+  - 2kgs
+  chapters:
+    detector: md_heading
+he.wlc13:
+  path: bible/hebrew/wlc_txt/13_1Chr.txt
+  group: bible
+  work_legacy: דברי הימים א (1Chr)
+  title: דברי הימים א
+  name_cs: První kniha Paralipomenon (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 1. paralipomenon
+  - 1chr
+  chapters:
+    detector: md_heading
+he.wlc14:
+  path: bible/hebrew/wlc_txt/14_2Chr.txt
+  group: bible
+  work_legacy: דברי הימים ב (2Chr)
+  title: דברי הימים ב
+  name_cs: Druhá kniha Paralipomenon (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - 2. paralipomenon
+  - 2chr
+  chapters:
+    detector: md_heading
+he.wlc15:
+  path: bible/hebrew/wlc_txt/15_Ezra.txt
+  group: bible
+  work_legacy: עזרא (Ezra)
+  title: עזרא
+  name_cs: Kniha Ezdrášova (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ezdráš
+  - ezra
+  chapters:
+    detector: md_heading
+he.wlc16:
+  path: bible/hebrew/wlc_txt/16_Neh.txt
+  group: bible
+  work_legacy: נחמיה (Neh)
+  title: נחמיה
+  name_cs: Kniha Nehemjášova (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - nehemjáš
+  - neh
+  chapters:
+    detector: md_heading
+he.wlc17:
+  path: bible/hebrew/wlc_txt/17_Esth.txt
+  group: bible
+  work_legacy: אסתר (Esth)
+  title: אסתר
+  name_cs: Kniha Ester (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ester
+  - esth
+  chapters:
+    detector: md_heading
+he.wlc18:
+  path: bible/hebrew/wlc_txt/18_Job.txt
+  group: bible
+  work_legacy: איוב (Job)
+  title: איוב
+  name_cs: Kniha Jób (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - jób
+  - job
+  chapters:
+    detector: md_heading
+he.wlc19:
+  path: bible/hebrew/wlc_txt/19_Ps.txt
+  group: bible
+  work_legacy: תהלים (Ps)
+  title: תהלים
+  name_cs: Kniha Žalmů (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - žalmy
+  - ps
+  chapters:
+    detector: md_heading
+he.wlc20:
+  path: bible/hebrew/wlc_txt/20_Prov.txt
+  group: bible
+  work_legacy: משלי (Prov)
+  title: משלי
+  name_cs: Kniha Přísloví (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - přísloví
+  - prov
+  chapters:
+    detector: md_heading
+he.wlc21:
+  path: bible/hebrew/wlc_txt/21_Eccl.txt
+  group: bible
+  work_legacy: קהלת (Eccl)
+  title: קהלת
+  name_cs: Kazatel (Kohelet) (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - kazatel
+  - eccl
+  chapters:
+    detector: md_heading
+he.wlc22:
+  path: bible/hebrew/wlc_txt/22_Song.txt
+  group: bible
+  work_legacy: שיר השירים (Song)
+  title: שיר השירים
+  name_cs: Píseň písní (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - píseň písní
+  - song
+  chapters:
+    detector: md_heading
+he.wlc23:
+  path: bible/hebrew/wlc_txt/23_Isa.txt
+  group: bible
+  work_legacy: ישעיהו (Isa)
+  title: ישעיהו
+  name_cs: Izajáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - izajáš
+  - isa
+  chapters:
+    detector: md_heading
+he.wlc24:
+  path: bible/hebrew/wlc_txt/24_Jer.txt
+  group: bible
+  work_legacy: ירמיהו (Jer)
+  title: ירמיהו
+  name_cs: Jeremjáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - jeremjáš
+  - jer
+  chapters:
+    detector: md_heading
+he.wlc25:
+  path: bible/hebrew/wlc_txt/25_Lam.txt
+  group: bible
+  work_legacy: איכה (Lam)
+  title: איכה
+  name_cs: Pláč Jeremjášův (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - pláč
+  - lam
+  chapters:
+    detector: md_heading
+he.wlc26:
+  path: bible/hebrew/wlc_txt/26_Ezek.txt
+  group: bible
+  work_legacy: יחזקאל (Ezek)
+  title: יחזקאל
+  name_cs: Ezechiel (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ezechiel
+  - ezek
+  chapters:
+    detector: md_heading
+he.wlc27:
+  path: bible/hebrew/wlc_txt/27_Dan.txt
+  group: bible
+  work_legacy: דניאל (Dan)
+  title: דניאל
+  name_cs: Daniel (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - daniel
+  - dan
+  chapters:
+    detector: md_heading
+he.wlc28:
+  path: bible/hebrew/wlc_txt/28_Hos.txt
+  group: bible
+  work_legacy: הושע (Hos)
+  title: הושע
+  name_cs: Ozeáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ozeáš
+  - hos
+  chapters:
+    detector: md_heading
+he.wlc29:
+  path: bible/hebrew/wlc_txt/29_Joel.txt
+  group: bible
+  work_legacy: יואל (Joel)
+  title: יואל
+  name_cs: Jóel (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - jóel
+  - joel
+  chapters:
+    detector: md_heading
+he.wlc30:
+  path: bible/hebrew/wlc_txt/30_Amos.txt
+  group: bible
+  work_legacy: עמוס (Amos)
+  title: עמוס
+  name_cs: Ámos (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ámos
+  - amos
+  chapters:
+    detector: md_heading
+he.wlc31:
+  path: bible/hebrew/wlc_txt/31_Obad.txt
+  group: bible
+  work_legacy: עובדיה (Obad)
+  title: עובדיה
+  name_cs: Abdijáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - abdijáš
+  - obad
+  chapters:
+    detector: md_heading
+he.wlc32:
+  path: bible/hebrew/wlc_txt/32_Jonah.txt
+  group: bible
+  work_legacy: יונה (Jonah)
+  title: יונה
+  name_cs: Jonáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - jonáš
+  - jonah
+  chapters:
+    detector: md_heading
+he.wlc33:
+  path: bible/hebrew/wlc_txt/33_Mic.txt
+  group: bible
+  work_legacy: מיכה (Mic)
+  title: מיכה
+  name_cs: Micheáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - micheáš
+  - mic
+  chapters:
+    detector: md_heading
+he.wlc34:
+  path: bible/hebrew/wlc_txt/34_Nah.txt
+  group: bible
+  work_legacy: נחום (Nah)
+  title: נחום
+  name_cs: Nahum (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - nahum
+  - nah
+  chapters:
+    detector: md_heading
+he.wlc35:
+  path: bible/hebrew/wlc_txt/35_Hab.txt
+  group: bible
+  work_legacy: חבקוק (Hab)
+  title: חבקוק
+  name_cs: Abakuk (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - abakuk
+  - hab
+  chapters:
+    detector: md_heading
+he.wlc36:
+  path: bible/hebrew/wlc_txt/36_Zeph.txt
+  group: bible
+  work_legacy: צפניה (Zeph)
+  title: צפניה
+  name_cs: Sofonjáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - sofonjáš
+  - zeph
+  chapters:
+    detector: md_heading
+he.wlc37:
+  path: bible/hebrew/wlc_txt/37_Hag.txt
+  group: bible
+  work_legacy: חגי (Hag)
+  title: חגי
+  name_cs: Ageus (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - ageus
+  - hag
+  chapters:
+    detector: md_heading
+he.wlc38:
+  path: bible/hebrew/wlc_txt/38_Zech.txt
+  group: bible
+  work_legacy: זכריה (Zech)
+  title: זכריה
+  name_cs: Zacharjáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - zacharjáš
+  - zech
+  chapters:
+    detector: md_heading
+he.wlc39:
+  path: bible/hebrew/wlc_txt/39_Mal.txt
+  group: bible
+  work_legacy: מלאכי (Mal)
+  title: מלאכי
+  name_cs: Malachiáš (hebrejský originál)
+  subgroup: tanach
+  author: (hebrejská Bible)
+  lang_original: he
+  lang_corpus: he
+  form: jine
+  period: 10.–2. stol. př. n. l.
+  edition: Westminster Leningrad Codex 4.20 (Open Scriptures Hebrew Bible), CC BY 4.0; bez kantilačních znamének
+  priority: 1
+  aliases:
+  - malachiáš
+  - mal
+  chapters:
+    detector: md_heading

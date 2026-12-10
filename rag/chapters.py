@@ -411,6 +411,18 @@ def d_rigveda_hymn(lines):
     return marks
 
 
+def d_md_heading(lines):
+    """Texty, které jsme sami převedli ze strukturovaného zdroje (OSIS, HTML,
+    korpora.org): '# Kniha' (1), '## Kapitola' (2), '### Oddíl' (3)."""
+    rx = re.compile(r"^(#{1,3})\s+(\S.*)$")
+    marks = []
+    for i, line in enumerate(lines):
+        if (m := rx.match(line)):
+            heading = m.group(2).strip()
+            marks.append(Mark(i, len(m.group(1)), heading.split(" (")[0][:40], heading))
+    return marks
+
+
 def d_none(lines):
     return []
 
@@ -429,6 +441,7 @@ DETECTORS = {
     "pali_vagga": d_pali_vagga,
     "hegel": d_hegel,
     "rigveda_hymn": d_rigveda_hymn,
+    "md_heading": d_md_heading,
     "none": d_none,
     # pdf_bookmarks nemá řádkový detektor — marks staví ingest z PDF osnovy
     # (marks_from_toc) a pak volá build()
