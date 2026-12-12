@@ -1,0 +1,57 @@
+# Raně novověká filozofie v latinském originále z The Latin Library (adaptér
+# latinlibrary, rag/sources/latinlibrary.py). Kapitola = stránka zdroje.
+# Zdroj neuvádí tištěnou předlohu a nemá licenci; díla sama jsou volná.
+# Aliasy jdou do směrování chatu jako kmeny od hranice slova. Samotné „meditace“
+# a „etika“ tu schválně nejsou: chytaly by běžnou češtinu i cizí díla (Aristotelova
+# Etika Níkomachova). Dílo se pozná podle autora nebo celého názvu.
+
+lat.descartes.meditationes:
+  path: european_philosophy/latin/descartes_meditationes.txt
+  group: european_philosophy
+  subgroup: descartes
+  tradition: [early_modern]
+  work_legacy: Meditationes de prima philosophia
+  title: Meditationes de prima philosophia
+  name_cs: Descartes — Meditace o první filosofii
+  author: René Descartes
+  author_cs: René Descartes
+  lang_original: lat
+  lang_corpus: lat
+  form: traktat
+  period: '1641'
+  edition: 'The Latin Library (thelatinlibrary.com/des.html), tištěnou předlohu neuvádí; čísla v hranatých
+    závorkách odpovídají stranám vydání Adam–Tannery, sv. VII; bez Námitek a odpovědí'
+  priority: 1
+  aliases:
+  - descart
+  - meditationes
+  - meditace o první filo
+  - meditací o první filo
+  - meditacích o první filo
+  - kartezi
+  - cogito
+  source:
+    adapter: latinlibrary
+
+lat.spinoza.ethica:
+  path: european_philosophy/latin/spinoza_ethica.txt
+  group: european_philosophy
+  subgroup: spinoza
+  tradition: [early_modern]
+  work_legacy: Ethica ordine geometrico demonstrata
+  title: Ethica ordine geometrico demonstrata
+  name_cs: Spinoza — Etika
+  author: Benedictus de Spinoza
+  author_cs: Baruch Spinoza
+  lang_original: lat
+  lang_corpus: lat
+  form: traktat
+  period: '1677'
+  edition: 'The Latin Library (thelatinlibrary.com/spinoza.html), tištěnou předlohu neuvádí; první vydání
+    v Opera posthuma, Amsterdam 1677'
+  priority: 1
+  aliases:
+  - spinoz
+  - ethica ordine geometrico
+  source:
+    adapter: latinlibrary

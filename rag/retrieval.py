@@ -217,6 +217,7 @@ TRADITIONS: dict[str, str] = {
     "mohism": "mohismus",
     "germanic": "germánská a severská tradice",
     "german_philosophy": "německá filosofie",
+    "early_modern": "raně novověká filosofie",
     "egyptian": "starý Egypt",
     "judaism": "judaismus",
     "zoroastrianism": "zoroastrismus",
@@ -267,6 +268,12 @@ TRADITION_ALIASES: dict[str, tuple[str, ...]] = {
     "nemeck idealis": ("german_philosophy",),
     "idealis": ("german_philosophy",),
     "hegelian": ("german_philosophy",),
+    "rane novovek": ("early_modern",),
+    "racionalis": ("early_modern",),
+    # přídavné jméno se skloňuje a alias je doslovný řetězec, proto tři tvary
+    "novoveka filo": ("early_modern", "german_philosophy"),
+    "novoveke filo": ("early_modern", "german_philosophy"),
+    "novovekou filo": ("early_modern", "german_philosophy"),
     "egyptsk": ("egyptian",),
     "hebrejsk": ("judaism",),
     "zidovsk": ("judaism",),
@@ -541,6 +548,10 @@ def _selftest() -> None:
     assert route_groups("Co říká severská mytologie o ragnaröku?") == ["european"]
     assert route_groups("Vyprávěj mi o motýlovi.") == []
     assert route_groups("Co učí islám o milosrdenství?") == ["islam"]
+    # tradice bez vlastní skupiny (Descartes a Spinoza sedí vedle Hegela): jen přes katalog děl
+    assert route_traditions("Jak racionalismus dokazuje Boha?") == ["early_modern"]
+    assert route_traditions("Co řeší novověká filosofie?") == ["early_modern", "german_philosophy"]
+    assert route_groups("Jak racionalismus dokazuje Boha?") == []
 
     # tradice per dílo: buddhistické dílo ve skupině sanskrit → výčet děl,
     # celá skupina → filtr na skupinu, nic → bez filtru
