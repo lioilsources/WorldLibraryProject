@@ -280,11 +280,14 @@ jen 3,8 GB RAM a index se jí stránkoval ze swapu.
   kapitola, verše se značkou ﴿n﴾), `kanripo` (čínská klasika, org-mode) a `gretil` (sanskrt v IAST:
   TEI s kapitolou podle typu divu nebo podle `xml:id`, Mahábhárata BORI z HTML jen kritický text;
   strofa na řádek s číslem `‖ n`) a `dta` (Deutsches Textarchiv: první vydání v TEI, kapitola = `div`,
-  velký `div` se rozpadne na pod-`div`y; ſ a nadepsané e převede, pravopis nechá). Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
+  velký `div` se rozpadne na pod-`div`y; ſ a nadepsané e převede, pravopis nechá) a `latinlibrary`
+  (The Latin Library: stránky HTML složené do TXT, kapitola = stránka zdroje, klíč = číslo části).
+  Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
   na fixtuře v `tests/fixtures/<zdroj>/`.
 - **Kapitoly** (`chapters.py`): detektory per tradice (čínské 第…章, pálijské vagga › sutta,
   Mahábhárata SECTION, Gutenberg CHAPTER s obsahem, Hegel z osnovy PDF, Rgvéd HYMN, PDF bookmarks
-  pro Avestu a Texty pyramid). Perseus má kapitoly v TEI (`perseus_tei.py`, jen originály).
+  pro Avestu a Texty pyramid; `md_heading` čte `#`/`##`/`###` v textech, které jsme sami převedli
+  ze strukturovaného zdroje — hebrejská Bible z OSIS, kapitola = `## פרק N`). Perseus má kapitoly v TEI (`perseus_tei.py`, jen originály).
   Chunk nikdy nekříží kapitolu; velikost per jazyk (pálí 1 100 zn., čínština 500 — měřeno
   tokenizerem e5, limit 512: dřív bylo 100 % pálijských chunků nad limit).
 - **ID**: `work_id` slug (`zh.daodejing`, `grc.tlg0012.tlg001`), kapitola `…:0008`, chunk

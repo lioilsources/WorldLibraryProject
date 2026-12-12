@@ -39,3 +39,7 @@
 {"q": "Jak Kant v Kritice čistého rozumu rozlišuje analytické a syntetické soudy?", "expect_work": "Kant — Critik der reinen Vernunft (1781)", "expect_group": "european_philosophy"}
 {"q": "Co je podle Kanta osvícenství a proč je nesvéprávnost zaviněná?", "expect_work": "Kant — Beantwortung der Frage. Was ist Aufklärung? (1784)", "expect_group": "european_philosophy"}
 {"q": "Jak Kant v Kritice soudnosti vymezuje vznešené?", "expect_work": "Kant — Critik der Urtheilskraft (1790)", "expect_group": "european_philosophy"}
+{"q": "Jak Genesis v hebrejském originále popisuje první den stvoření?", "expect_work": "בראשית (Gen)", "expect_group": "bible"}
+{"q": "Co říká Žalm 23 o Hospodinu jako pastýři?", "expect_work": "תהלים (Ps)", "expect_group": "bible"}
+{"q": "Co říká Kazatel o marnosti všeho lidského pachtění?", "expect_work": "קהלת (Eccl)", "expect_group": "bible"}
+{"q": "Co učí Tóra o sobotním odpočinku?", "expect_group": "bible"}

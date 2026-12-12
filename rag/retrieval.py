@@ -171,12 +171,8 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "vede o logice": ("hegel werke band05 wissenschaft logik",),
     "wissenschaft der logik": ("hegel werke band05 wissenschaft logik",),
     # --- ostatní ---
-    "bibl": ("westminster leningrad codex",),
-    "tanach": ("westminster leningrad codex",),
-    "tora": ("westminster leningrad codex",),
-    "tory": ("westminster leningrad codex",),
-    "leningradsk": ("westminster leningrad codex",),
-    "genesis": ("westminster leningrad codex",),
+    # hebrejská Bible: aliasy knih, „tanach" a „tóra" jsou v registru (works.d/bible.yaml);
+    # samotné „bible" se nesměruje — Nový zákon je v knihovně řecky z Persea
     "pyramid": ("pyramid texts allen",),
     "avest": ("avesta darmesteter complete",),
     "ahura mazd": ("avesta darmesteter complete",),
