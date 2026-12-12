@@ -3,7 +3,7 @@
 {"q": "Co se v Dhammapadě říká o hněvu?", "expect_work": "Dhammapadapāḷi", "expect_group": "pali"}
 {"q": "Vyprávěj příběh z Džátak o opičím králi.", "expect_work": ["Jātakapāḷi 1", "Jātakapāḷi 2"], "expect_group": "pali"}
 {"q": "Jak Mahábhárata líčí smrt Karny?", "expect_group": "sanskrit"}
-{"q": "O čem je Bhagavadgíta?", "expect_work": "Mahábhárata 06 — Bhíšmaparva", "expect_group": "sanskrit"}
+{"q": "O čem je Bhagavadgíta?", "expect_work": "Mahābhārata 06 — Bhīṣmaparvan", "expect_group": "sanskrit"}
 {"q": "Co vypráví Snorri o Thorovi?", "expect_work": "The Younger Edda; Also called Snorre's Edda, or The Prose Edda", "expect_group": "european"}
 {"q": "Co učí zoroastrismus o dobru a zlu?", "expect_work": "avesta darmesteter complete", "expect_group": "avesta"}
 {"q": "Které texty od Hegela v knihovně máš?", "expect_group": "european_philosophy"}

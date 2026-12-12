@@ -15,6 +15,8 @@
 {"q": "Jak Lucretius vysvětluje atomy?", "intent": "content", "expect_work": "lat.phi0550.phi001", "expect_group": "greek_latin"}
 {"q": "Co píše Cicero o přátelství v Laeliovi?", "intent": "content", "expect_work": "lat.phi0474.phi052", "expect_group": "greek_latin"}
 {"q": "Co radí Seneca Luciliovi o čase?", "intent": "content", "expect_work": "lat.phi1017.phi015", "expect_group": "greek_latin"}
+{"q": "O čem je třetí meditace v Descartových Meditacích?", "intent": "chapter_detail", "expect_work": "lat.descartes.meditationes", "expect_chapter_ref": "3"}
+{"q": "Vypiš mi části Spinozovy Etiky.", "intent": "chapters", "expect_work": "lat.spinoza.ethica"}
 {"q": "Jak Hérodotos popisuje Egypťany?", "intent": "content", "expect_work": "grc.tlg0016.tlg001", "expect_group": "greek_latin"}
 {"q": "Co říká Aristotelés o ctnosti jako středu?", "intent": "content", "expect_work": "grc.tlg0086.tlg010", "expect_group": "greek_latin"}
 {"q": "Jak Sókratés obhajuje svůj život v Obraně?", "intent": "content", "expect_work": "grc.tlg0059.tlg002", "expect_group": "greek_latin"}
@@ -30,5 +32,6 @@
 {"q": "Vypiš mi kapitoly Čuang-c' v originále.", "intent": "chapters", "expect_work": "zh.zhuangzi_lzh"}
 {"q": "Vypiš mi kapitoly Rgvédu v originále.", "intent": "chapters", "expect_work": "sa.rigveda"}
 {"q": "O čem je Sundarakánda Rámájany?", "intent": "work_overview", "expect_work": "sa.ram5"}
+{"q": "Vypiš mi kapitoly Kritiky praktického rozumu.", "intent": "chapters", "expect_work": "de.kant_kritik_pv"}
 {"q": "O čem je Kniha Jób?", "intent": "work_overview", "expect_work": "he.wlc18"}
 {"q": "Vypiš mi kapitoly Knihy Rút v hebrejském originále.", "intent": "chapters", "expect_work": "he.wlc08"}

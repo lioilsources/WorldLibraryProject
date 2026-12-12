@@ -36,9 +36,11 @@ class Chapter:
 # jméno v registru → modul v balíku sources
 ADAPTERS = {
     "perseus": "sources.perseus",
+    "latinlibrary": "sources.latinlibrary",
     "tanzil": "sources.tanzil",
     "kanripo": "sources.kanripo",
     "gretil": "sources.gretil",
+    "dta": "sources.dta",
 }
 
 
