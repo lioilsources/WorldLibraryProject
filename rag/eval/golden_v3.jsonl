@@ -23,6 +23,10 @@
 {"q": "Co je v Antigoně konflikt mezi zákonem obce a zákonem bohů?", "intent": "content", "expect_work": "grc.tlg0011.tlg002", "expect_group": "greek_latin"}
 {"q": "Jak Vergilius líčí pád Tróje v Aeneidě?", "intent": "content", "expect_work": "lat.phi0690.phi003", "expect_group": "greek_latin"}
 {"q": "Jaké podobenství o jeskyni je v Ústavě?", "intent": "content", "expect_work": "grc.tlg0059.tlg030", "expect_group": "greek_latin"}
+{"q": "Jak Aristotelés ve spise O duši vymezuje duši?", "intent": "content", "expect_work": "grc.tlg0086.tlg002", "expect_group": "greek_latin"}
+{"q": "Co píše Plótínos v Enneadách o Jednu?", "intent": "content", "expect_work": "grc.tlg2000.tlg001", "expect_group": "greek_latin"}
+{"q": "Jak Sextos Empeirikos popisuje zdržení se úsudku?", "intent": "content", "expect_work": "grc.tlg0544.tlg001", "expect_group": "greek_latin"}
+{"q": "O čem je Sírachovec v Septuagintě?", "intent": "work_overview", "expect_work": "grc.tlg0527.tlg034"}
 {"q": "Přečti mi další kus.", "intent": "read"}
 {"q": "Ahoj, jak se máš?", "intent": "smalltalk"}
 {"q": "Děkuju, to stačí.", "intent": "smalltalk"}

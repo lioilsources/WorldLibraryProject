@@ -7,6 +7,10 @@
 # Pro celého autora (všechna jeho díla) slouží sekce `authors:` — hodí se
 # u Platóna nebo Plútarcha, kde je desítky děl a jméno autora je to, co
 # uživatel do dotazu napíše.
+#
+# Platí i pro First1KGreek (stejná struktura, klon mimo repo). Další klíče:
+# `tradition` (jiná než výchozí antika) a `no_title_alias: true` — název díla
+# z CTS se pak nepoužije jako alias (u autora pro všechna díla, nebo u díla).
 
 authors:
   tlg0012: {author_cs: Homér, aliases: [homer, homér, homerov]}
@@ -45,6 +49,13 @@ authors:
   phi0134: {author_cs: Terentius, aliases: [terenti, terenc]}
   phi0978: {author_cs: Plinius Starší, aliases: [plini]}
   phi1002: {author_cs: Quintilianus, aliases: [quintilian, kvintilian]}
+  # --- First1KGreek (klon mimo repo, viz git_wget_sources.txt) ---
+  # Septuaginta: názvy knih z CTS („Genesis", „Amos", „Daniel") se jako aliasy
+  # nepoužijí — holé jméno knihy patří hebrejskému originálu (works.d/bible.yaml)
+  # a některá chytají běžnou řeč. Na Septuagintu se míří jejím jménem.
+  tlg0527: {author_cs: Septuaginta, aliases: [septuagint, lxx], tradition: [judaism, christianity], no_title_alias: true}
+  tlg0544: {author_cs: Sextos Empeirikos, aliases: [sextos empeirik, sexta empeirik, sextem empeirik, sextus empiric]}
+  tlg2000: {author_cs: Plótínos, aliases: [plotin, plótín]}
 
 works:
   # --- Řecko ---
@@ -142,3 +153,104 @@ works:
   lat.phi0978.phi001: {name_cs: Přírodověda (Naturalis historia) — Plinius Starší, priority: 2, aliases: [naturalis historia, prirodoved]}
   lat.phi1254.phi001: {name_cs: Attické noci — Gellius, priority: 2, aliases: [atticke noci, noctes atticae]}
   lat.phi1002.phi001: {name_cs: Základy rétoriky — Quintilianus, priority: 2, aliases: [institutio oratoria]}
+
+  # --- First1KGreek ---
+  # Název ve tvaru „Autor: Dílo", bez pomlčky a závorek: směrování z názvu rozděleného
+  # pomlčkou odvozuje aliasy a „O vzniku a zániku" nebo „Přísloví" by chytaly běžné otázky.
+  grc.tlg0086.tlg001: {name_cs: 'Aristotelés: První analytiky', priority: 2}
+  grc.tlg0086.tlg002: {name_cs: 'Aristotelés: O duši', priority: 1, aliases: [de anima]}
+  grc.tlg0086.tlg004: {name_cs: 'Aristotelés: O slyšitelném', priority: 2}
+  grc.tlg0086.tlg005: {name_cs: 'Aristotelés: O nebi', priority: 2}
+  grc.tlg0086.tlg006: {name_cs: 'Aristotelés: Kategorie', priority: 1}
+  grc.tlg0086.tlg007: {name_cs: 'Aristotelés: O barvách', priority: 2}
+  grc.tlg0086.tlg008: {name_cs: 'Aristotelés: O věštění ze snů', priority: 2}
+  grc.tlg0086.tlg011: {name_cs: 'Aristotelés: Listy', priority: 2, no_title_alias: true}
+  grc.tlg0086.tlg012: {name_cs: 'Aristotelés: O plození živočichů', priority: 2}
+  grc.tlg0086.tlg013: {name_cs: 'Aristotelés: O vzniku a zániku', priority: 2}
+  grc.tlg0086.tlg014: {name_cs: 'Aristotelés: Zkoumání o živočiších', priority: 2}
+  grc.tlg0086.tlg015: {name_cs: 'Aristotelés: O chůzi živočichů', priority: 2}
+  grc.tlg0086.tlg016: {name_cs: 'Aristotelés: O snech', priority: 2}
+  grc.tlg0086.tlg017: {name_cs: 'Aristotelés: O vyjadřování', priority: 2}
+  grc.tlg0086.tlg018: {name_cs: 'Aristotelés: O mládí a stáří, o životě a smrti', priority: 2}
+  grc.tlg0086.tlg019: {name_cs: 'Aristotelés: O nedělitelných čarách', priority: 2}
+  grc.tlg0086.tlg020: {name_cs: 'Aristotelés: O dlouhém a krátkém životě', priority: 2}
+  grc.tlg0086.tlg021: {name_cs: 'Aristotelés: O pohybu živočichů', priority: 2}
+  grc.tlg0086.tlg022: {name_cs: 'Aristotelés: Velká etika', priority: 2}
+  grc.tlg0086.tlg023: {name_cs: 'Aristotelés: Mechanika', priority: 2}
+  grc.tlg0086.tlg024: {name_cs: 'Aristotelés: O paměti a vzpomínání', priority: 2}
+  grc.tlg0086.tlg026: {name_cs: 'Aristotelés: Meteorologika', priority: 2}
+  grc.tlg0086.tlg027: {name_cs: 'Aristotelés: O podivuhodných zprávách', priority: 2}
+  grc.tlg0086.tlg030: {name_cs: 'Aristotelés: O částech živočichů', priority: 2}
+  grc.tlg0086.tlg031: {name_cs: 'Aristotelés: Fyzika', priority: 1}
+  grc.tlg0086.tlg032: {name_cs: 'Aristotelés: Fyziognomika', priority: 2}
+  grc.tlg0086.tlg036: {name_cs: 'Aristotelés: Problémy', priority: 2}
+  grc.tlg0086.tlg037: {name_cs: 'Aristotelés: O dýchání', priority: 2}
+  grc.tlg0086.tlg039: {name_cs: 'Aristotelés: O rostlinách', priority: 2}
+  grc.tlg0086.tlg040: {name_cs: 'Aristotelés: O sofistických důkazech', priority: 2}
+  grc.tlg0086.tlg041: {name_cs: 'Aristotelés: O vnímání a vnímatelném', priority: 2}
+  grc.tlg0086.tlg042: {name_cs: 'Aristotelés: O spánku a bdění', priority: 2}
+  grc.tlg0086.tlg043: {name_cs: 'Aristotelés: O dechu', priority: 2}
+  grc.tlg0086.tlg044: {name_cs: 'Aristotelés: Topiky', priority: 2}
+  grc.tlg0086.tlg046: {name_cs: 'Aristotelés: O polohách a jménech větrů', priority: 2}
+  grc.tlg0086.tlg047: {name_cs: 'Aristotelés: O Xenofanovi, Zénónovi a Gorgiovi', priority: 2}
+  grc.tlg0086.tlg048: {name_cs: 'Aristotelés: Aristotelská dělení', priority: 2}
+  grc.tlg0086.tlg052: {name_cs: 'Aristotelés: O duši, zlomky odlišné recenze kodexu E', priority: 3}
+  grc.tlg0086.tlg054: {name_cs: 'Aristotelés: Fyzika, druhé znění', priority: 3}
+  grc.tlg0544.tlg001: {name_cs: 'Sextos Empeirikos: Základy pyrrhónské skepse', priority: 1, aliases: [pyrrhón, pyrrón]}
+  grc.tlg0544.tlg002: {name_cs: 'Sextos Empeirikos: Proti učencům', priority: 2}
+  grc.tlg2000.tlg001: {name_cs: 'Plótínos: Enneady', priority: 1, aliases: [ennead]}
+  grc.tlg0527.tlg001: {name_cs: 'Septuaginta: Genesis'}
+  grc.tlg0527.tlg002: {name_cs: 'Septuaginta: Exodus'}
+  grc.tlg0527.tlg003: {name_cs: 'Septuaginta: Leviticus'}
+  grc.tlg0527.tlg004: {name_cs: 'Septuaginta: Numeri'}
+  grc.tlg0527.tlg005: {name_cs: 'Septuaginta: Deuteronomium'}
+  grc.tlg0527.tlg006: {name_cs: 'Septuaginta: Jozue'}
+  grc.tlg0527.tlg008: {name_cs: 'Septuaginta: Soudců, kodex Alexandrijský'}
+  grc.tlg0527.tlg010: {name_cs: 'Septuaginta: Rút'}
+  grc.tlg0527.tlg011: {name_cs: 'Septuaginta: 1. Královská, v hebrejské Bibli 1. Samuelova'}
+  grc.tlg0527.tlg012: {name_cs: 'Septuaginta: 2. Královská, v hebrejské Bibli 2. Samuelova'}
+  grc.tlg0527.tlg013: {name_cs: 'Septuaginta: 3. Královská, v hebrejské Bibli 1. Královská'}
+  grc.tlg0527.tlg014: {name_cs: 'Septuaginta: 4. Královská, v hebrejské Bibli 2. Královská'}
+  grc.tlg0527.tlg015: {name_cs: 'Septuaginta: 1. Paralipomenon'}
+  grc.tlg0527.tlg016: {name_cs: 'Septuaginta: 2. Paralipomenon'}
+  grc.tlg0527.tlg017: {name_cs: 'Septuaginta: 1. Ezdráš, apokryfní'}
+  grc.tlg0527.tlg018: {name_cs: 'Septuaginta: 2. Ezdráš, v hebrejské Bibli Ezdráš a Nehemjáš'}
+  grc.tlg0527.tlg019: {name_cs: 'Septuaginta: Ester'}
+  grc.tlg0527.tlg020: {name_cs: 'Septuaginta: Júdit', aliases: [kniha júdit, knize júdit, knihy júdit]}
+  grc.tlg0527.tlg021: {name_cs: 'Septuaginta: Tóbit', aliases: [tóbit, tobiáš]}
+  grc.tlg0527.tlg023: {name_cs: 'Septuaginta: 1. Makabejská', aliases: [makabej]}
+  grc.tlg0527.tlg024: {name_cs: 'Septuaginta: 2. Makabejská', aliases: [makabej]}
+  grc.tlg0527.tlg025: {name_cs: 'Septuaginta: 3. Makabejská', aliases: [makabej]}
+  grc.tlg0527.tlg026: {name_cs: 'Septuaginta: 4. Makabejská', aliases: [makabej]}
+  grc.tlg0527.tlg027: {name_cs: 'Septuaginta: Žalmy'}
+  grc.tlg0527.tlg028: {name_cs: 'Septuaginta: Ódy'}
+  grc.tlg0527.tlg029: {name_cs: 'Septuaginta: Přísloví'}
+  grc.tlg0527.tlg031: {name_cs: 'Septuaginta: Píseň písní'}
+  grc.tlg0527.tlg032: {name_cs: 'Septuaginta: Jób'}
+  grc.tlg0527.tlg033: {name_cs: 'Septuaginta: Kniha moudrosti', aliases: [kniha moudrosti, knize moudrosti, knihy moudrosti, moudrost šalomounov]}
+  grc.tlg0527.tlg034: {name_cs: 'Septuaginta: Sírachovec', aliases: [sírach]}
+  grc.tlg0527.tlg035: {name_cs: 'Septuaginta: Žalmy Šalomounovy', aliases: [žalmy šalomounov, žalmů šalomounov]}
+  grc.tlg0527.tlg036: {name_cs: 'Septuaginta: Ozeáš'}
+  grc.tlg0527.tlg037: {name_cs: 'Septuaginta: Ámos'}
+  grc.tlg0527.tlg038: {name_cs: 'Septuaginta: Micheáš'}
+  grc.tlg0527.tlg039: {name_cs: 'Septuaginta: Jóel'}
+  grc.tlg0527.tlg040: {name_cs: 'Septuaginta: Abdijáš'}
+  grc.tlg0527.tlg041: {name_cs: 'Septuaginta: Jonáš'}
+  grc.tlg0527.tlg042: {name_cs: 'Septuaginta: Nahum'}
+  grc.tlg0527.tlg043: {name_cs: 'Septuaginta: Abakuk'}
+  grc.tlg0527.tlg044: {name_cs: 'Septuaginta: Sofonjáš'}
+  grc.tlg0527.tlg045: {name_cs: 'Septuaginta: Ageus'}
+  grc.tlg0527.tlg046: {name_cs: 'Septuaginta: Zacharjáš'}
+  grc.tlg0527.tlg047: {name_cs: 'Septuaginta: Malachiáš'}
+  grc.tlg0527.tlg048: {name_cs: 'Septuaginta: Izajáš'}
+  grc.tlg0527.tlg049: {name_cs: 'Septuaginta: Jeremjáš'}
+  grc.tlg0527.tlg050: {name_cs: 'Septuaginta: Báruch', aliases: [kniha báruch, knize báruch, knihy báruch, prorok báruch, proroka báruch]}
+  grc.tlg0527.tlg051: {name_cs: 'Septuaginta: Pláč'}
+  grc.tlg0527.tlg052: {name_cs: 'Septuaginta: List Jeremjášův', aliases: [list jeremjášův, listu jeremjášov]}
+  grc.tlg0527.tlg053: {name_cs: 'Septuaginta: Ezechiel'}
+  grc.tlg0527.tlg054: {name_cs: 'Septuaginta: Zuzana, starořecký překlad'}
+  grc.tlg0527.tlg055: {name_cs: 'Septuaginta: Zuzana, Theodotiónova verze'}
+  grc.tlg0527.tlg056: {name_cs: 'Septuaginta: Daniel, starořecký překlad'}
+  grc.tlg0527.tlg057: {name_cs: 'Septuaginta: Daniel, Theodotiónova verze'}
+  grc.tlg0527.tlg058: {name_cs: 'Septuaginta: Bél a drak, starořecký překlad', aliases: [bél a drak]}
+  grc.tlg0527.tlg059: {name_cs: 'Septuaginta: Bél a drak, Theodotiónova verze', aliases: [bél a drak]}
