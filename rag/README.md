@@ -280,7 +280,9 @@ jen 3,8 GB RAM a index se jí stránkoval ze swapu.
   kapitola, verše se značkou ﴿n﴾), `kanripo` (čínská klasika, org-mode) a `gretil` (sanskrt v IAST:
   TEI s kapitolou podle typu divu nebo podle `xml:id`, Mahábhárata BORI z HTML jen kritický text;
   strofa na řádek s číslem `‖ n`) a `dta` (Deutsches Textarchiv: první vydání v TEI, kapitola = `div`,
-  velký `div` se rozpadne na pod-`div`y; ſ a nadepsané e převede, pravopis nechá). Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
+  velký `div` se rozpadne na pod-`div`y; ſ a nadepsané e převede, pravopis nechá) a `latinlibrary`
+  (The Latin Library: stránky HTML složené do TXT, kapitola = stránka zdroje, klíč = číslo části).
+  Nový zdroj = modul v `sources/` + řádek v `ADAPTERS` + test
   na fixtuře v `tests/fixtures/<zdroj>/`.
 - **Kapitoly** (`chapters.py`): detektory per tradice (čínské 第…章, pálijské vagga › sutta,
   Mahábhárata SECTION, Gutenberg CHAPTER s obsahem, Hegel z osnovy PDF, Rgvéd HYMN, PDF bookmarks
