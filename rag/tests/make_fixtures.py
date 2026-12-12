@@ -27,17 +27,18 @@ TXT = [
     # kvůli detektoru en_chapter_roman a už se nepřegenerovává
     ("zhuangzi_head.txt", None, 0, 1900),
     ("beowulf_hall_head.txt", "european/beowulf/pg16328.txt", 0, 1300),
-    ("maha12_head.txt", "sanskrit/mahabharata/maha12.txt", 0, 3400),
-    ("maha08_head.txt", "sanskrit/mahabharata/maha08.txt", 0, 700),
+    # zdroje (Ganguliho anglický překlad) nahradil originál z GRETIL; fixture zůstávají
+    # kvůli detektorům mbh_* a už se nepřegenerovávají
+    ("maha12_head.txt", None, 0, 3400),
+    ("maha08_head.txt", None, 0, 700),
     ("edda_poetic_head.txt", "european/edda/poetic/pg73533.txt", 0, 1600),
     ("edda_prose_head.txt", "european/edda/prose/pg18947.txt", 0, 1500),
-    ("rigveda_head.txt", None, 0, 900),   # z PDF
+    ("rigveda_head.txt", None, 0, 900),   # z PDF Griffithova překladu, vyřazeného; nepřegenerovává se
 ]
 PDF = [
     ("dhammapada.txt", "pali/tipitaka/Suttapiṭaka/Khuddakanikāyo/Dhammapadapāḷi.pdf", None),
     ("sagathavagga_head.txt", "pali/tipitaka/Suttapiṭaka/Saṃyuttanikāyo/Sagāthāvaggo.pdf", 40),
     ("hegel_band03_head.txt", "european_philosophy/hegel/hegel_werke_band03_phaenomenologie.pdf", 60),
-    ("rigveda_head.txt", "sanskrit/vedy/rigveda_complete_sanskrit.pdf", 12),
 ]
 
 
