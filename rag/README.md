@@ -290,6 +290,12 @@ jen 3,8 GB RAM a index se jí stránkoval ze swapu.
   ze strukturovaného zdroje — hebrejská Bible z OSIS, kapitola = `## פרק N`). Perseus má kapitoly v TEI (`perseus_tei.py`, jen originály).
   Chunk nikdy nekříží kapitolu; velikost per jazyk (pálí 1 100 zn., čínština 500 — měřeno
   tokenizerem e5, limit 512: dřív bylo 100 % pálijských chunků nad limit).
+- **First1KGreek** (řečtina, kterou Perseus nemá: Septuaginta, zbytek Aristotela, Sextos Empeirikos,
+  Plótínos) má stejnou strukturu CTS/TEI a jde stejným parserem. Data v repu ani v LFS nejsou: klon na
+  připnutém commitu si stroj stáhne do `$UPSTREAM_DIR/first1k` (`./run_git_wget.sh --only=first1k`,
+  záznam v `git_wget_sources.txt`) a `ingest_books.py --perseus` ho čte odtamtud (jinou cestu dá
+  `--first1k`). Dílo, které má i Perseus, se z First1KGreek přeskočí. Bez klonu ingest jen varuje
+  a díla z First1KGreek ve výstupu chybí.
 - **ID**: `work_id` slug (`zh.daodejing`, `grc.tlg0012.tlg001`), kapitola `…:0008`, chunk
   `…:0008:0001` — nezávislé na cestě souboru. Vše NFC.
 - **Embedding**: pasáže ≤ 450 tokenů s prefixem „Dílo › Kapitola", fp16 na CUDA (95 pasáží/s).

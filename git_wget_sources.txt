@@ -8,6 +8,7 @@
 #   [depth=<--depth N, default: plný klon>]
 #   [commit=<SHA — připnutí; klon stáhne jen tenhle commit, ingest jde zopakovat>]
 #   [base=upstream — klon do $UPSTREAM_DIR mimo repo; do downloads/ jde jen výběr]
+#   [sparse=<cesty oddělené mezerou — jen s commit=: řídký checkout, stáhnou se jen tyhle cesty>]
 #
 #   type=wget
 #   url=<URL>
@@ -28,6 +29,18 @@ type=git
 url=https://github.com/PerseusDL/canonical-latinLit
 dir=greek_latin/perseus/latin
 depth=1
+
+# === FIRST1KGREEK (řečtina, kterou Perseus nemá) – OpenGreekAndLatin, CC BY-SA 4.0 ===
+# Výběr: Aristotelés (tlg0086), Septuaginta (tlg0527), Sextos Empeirikos (tlg0544),
+# Plótínos (tlg2000). Data do repa ani do LFS nejdou (PLAN-corpus-expansion.md,
+# Rozhodnuto č. 1): klon leží v $UPSTREAM_DIR/first1k a ingest ho čte odtamtud
+# (rag/ingest_books.py --perseus, cesta jde změnit přes --first1k).
+type=git
+url=https://github.com/OpenGreekAndLatin/First1KGreek
+dir=first1k/greek
+commit=ed91552c52530c8f5a3ddf2dd767e899372a804c
+base=upstream
+sparse=/license.md /data/tlg0086/ /data/tlg0527/ /data/tlg0544/ /data/tlg2000/
 
 # === BEOWULF (staroangličtina) – Project Gutenberg ===
 # sacred-texts.com blokuje přes Cloudflare; Gutenberg je otevřený

@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import statistics
 import sys
@@ -406,29 +407,43 @@ def ingest_adapter(path: Path, rel: Path, entry: dict, writer: Writer, created_a
     return emit_work(writer, entry, chapter_texts, created_at, nfc(str(rel)))
 
 
-def ingest_perseus(root: Path, overrides: dict, writer: Writer, created_at: str, stats: dict, groups: set[str], verbose: bool):
+def ingest_perseus(root: Path, overrides: dict, writer: Writer, created_at: str, stats: dict, groups: set[str], verbose: bool,
+                   corpus: str = "perseus", seen: set[str] | None = None):
+    """Repo ve struktuře CTS/TEI: Perseus v downloads, First1KGreek v klonu mimo
+    repo. `corpus` je jméno do `source_path` (`greek_latin/<corpus>/…`), aby cesta
+    nezávisela na tom, kde klon na stroji leží. `seen` nese work_id už vydaná
+    dřívějším korpusem — dílo, které má Perseus, se z First1KGreek přeskočí."""
     import sources
 
     pt = sources.get("perseus")
     works = pt.scan_works(root)
     if not works:
-        print("POZOR: Perseus nenalezen v", root, file=sys.stderr)
+        hint = "" if corpus == "perseus" else " — stáhni: ./run_git_wget.sh --only=first1k (viz git_wget_sources.txt)"
+        print(f"POZOR: {corpus} nenalezen v {root}{hint}", file=sys.stderr)
         return
+    seen = set() if seen is None else seen
     for w in works:
-        entry = {
-            "id": w.work_id, "group": "greek_latin", "subgroup": w.subgroup, "title": w.title,
-            "author": w.author, "lang_original": w.lang, "lang_corpus": w.lang, "edition": w.edition_desc,
-            "urn": w.urn, "priority": w.priority, "aliases": [w.title_en] if w.title_en else [],
-        }
+        if w.work_id in seen:
+            stats["tei_duplicate"] += 1
+            continue
+        seen.add(w.work_id)
         # overrides: nejdřív autor (author_cs + aliasy pro všechna jeho díla),
         # pak dílo (name_cs, priorita, aliasy, edition_file) — dílo vyhrává
         ov_author = (overrides.get("authors") or {}).get(w.group) or {}
         ov_work = (overrides.get("works") or {}).get(w.work_id) or {}
+        # název z CTS je sám alias; u Septuaginty by „Genesis" nebo „Amos" chytaly
+        # hebrejský originál i běžnou řeč, proto ho autor nebo dílo smí vypnout
+        title_alias = w.title_en and not (ov_author.get("no_title_alias") or ov_work.get("no_title_alias"))
+        entry = {
+            "id": w.work_id, "group": "greek_latin", "subgroup": w.subgroup, "title": w.title,
+            "author": w.author, "lang_original": w.lang, "lang_corpus": w.lang, "edition": w.edition_desc,
+            "urn": w.urn, "priority": w.priority, "aliases": [w.title_en] if title_alias else [],
+        }
         for ov in (ov_author, ov_work):
             for k, v in ov.items():
                 if k == "aliases":
                     entry["aliases"] = sorted(set(entry["aliases"]) | set(v))
-                elif k != "edition_file":
+                elif k not in ("edition_file", "no_title_alias"):
                     entry[k] = v
         file = w.file
         if ov_work.get("edition_file"):
@@ -439,7 +454,7 @@ def ingest_perseus(root: Path, overrides: dict, writer: Writer, created_at: str,
              "path": c.heading, "text": clean(c.text, w.lang, "txt")}
             for i, c in enumerate(tei_chapters, 1)
         ]
-        rel = file.relative_to(root.parent.parent) if root.parent.parent in file.parents else file
+        rel = Path("greek_latin") / corpus / file.relative_to(root)
         st = emit_work(writer, entry, chapter_texts, created_at, nfc(str(rel)))
         stats["tei"] += 1
         if verbose:
@@ -451,7 +466,9 @@ def main() -> int:
     p.add_argument("--input-dir", default="../downloads", help="kořen korpusu")
     p.add_argument("--output", default="books.jsonl", help="chunky; works.jsonl a chapters.jsonl vedle něj")
     p.add_argument("--registry", default="registry", help="adresář s works.yaml a perseus_overrides.yaml")
-    p.add_argument("--perseus", action="store_true", help="zapojit Perseus TEI (greek_latin/perseus)")
+    p.add_argument("--perseus", action="store_true", help="zapojit Perseus TEI (greek_latin/perseus) a First1KGreek")
+    p.add_argument("--first1k", default=None,
+                   help="klon First1KGreek (adresář s greek/data); výchozí $UPSTREAM_DIR/first1k, stažení v git_wget_sources.txt")
     p.add_argument("--no-pdf", action="store_true", help="přeskočit PDF (jen TXT)")
     p.add_argument("--stats-only", action="store_true", help="nic nezapisovat, jen počty per dílo")
     p.add_argument("--groups", default="", help="čárkou oddělený filtr tradic; prázdné = vše")
@@ -468,7 +485,7 @@ def main() -> int:
     out = Path(args.output)
     writer = Writer(out.parent if out.parent != Path("") else Path("."), args.stats_only)
     created_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    stats = {"txt": 0, "pdf": 0, "tei": 0, "adapter": 0, "lfs_skipped": 0, "ocr_needed": 0, "errors": 0,
+    stats = {"txt": 0, "pdf": 0, "tei": 0, "tei_duplicate": 0, "adapter": 0, "lfs_skipped": 0, "ocr_needed": 0, "errors": 0,
              "unregistered": 0}
     needs_ocr, unregistered = [], []
 
@@ -528,7 +545,13 @@ def main() -> int:
                   f"{adapter_name(entry)}:{nfc(str(rel))[-40:]}")
 
     if args.perseus and (not groups or "greek_latin" in groups):
-        ingest_perseus(root / "greek_latin" / "perseus", overrides, writer, created_at, stats, groups, not args.quiet)
+        # First1KGreek doplňuje, co Perseus nemá (Septuaginta, zbytek Aristotela, Plótínos, Sextos);
+        # data nejsou v repu, klon si stroj stáhne podle připnutého commitu
+        first1k = Path(args.first1k) if args.first1k else \
+            Path(os.environ.get("UPSTREAM_DIR", Path.home() / "wlp-upstream")) / "first1k"
+        seen: set[str] = set()
+        for corpus, tei_root in (("perseus", root / "greek_latin" / "perseus"), ("first1k", first1k)):
+            ingest_perseus(tei_root, overrides, writer, created_at, stats, groups, not args.quiet, corpus, seen)
 
     writer.close()
     c = writer.counts
@@ -537,6 +560,8 @@ def main() -> int:
           + (f" + {stats['adapter']} z adaptérů" if stats["adapter"] else "")
           + f" → {c['works']} děl, {c['chapters']} kapitol, {c['chunks']} chunků ({c['chars']/1e6:.1f} M znaků, medián {med:.0f})"
           + ("" if args.stats_only else f" → {out}"))
+    if stats["tei_duplicate"]:
+        print(f"First1KGreek: {stats['tei_duplicate']} děl přeskočeno, má je už Perseus.")
     if stats["lfs_skipped"]:
         print(f"POZOR: {stats['lfs_skipped']} souborů jsou Git LFS pointery bez obsahu — git lfs pull.")
     if needs_ocr:
