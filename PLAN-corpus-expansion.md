@@ -154,8 +154,8 @@ nebo dokumentace zdroje, jinak „ověřit".
 
 | Zdroj | Co dává | Formát | Stav / licence |
 |---|---|---|---|
-| deutschestextarchiv.de/download | Kant, Hegel, Fichte, Schelling, Schopenhauer, Nietzsche v prvních vydáních | TEI | ✔ web |
-| korpora.org/kant | Kant, akademické vydání | HTML | ✔ web |
+| deutschestextarchiv.de/download | Kant, Hegel, Fichte, Schelling, Schopenhauer, Nietzsche v prvních vydáních | TEI | ✔ CC BY-SA 4.0; hromadné balíky, jednotlivá díla za JS kontrolou. Kant hotový (adaptér `dta`) |
+| korpora.org/kant | Kant, akademické vydání | HTML | ✘ podmínky zakazují další šíření textů (korpora.org/Leitseite/index.html#nutzung) — do korpusu nepatří |
 | corpusthomisticum.org | Tomáš Akvinský, celé dílo | HTML | ✔ web |
 | mlat.uzh.ch (Corpus Corporum) | středověká latina, patristika | TEI | ✔ web |
 | `OpenGreekAndLatin/csel-dev`, `patrologia_latina-dev` | latinští otcové | TEI (OCR) | ✔ kvalita kolísá |
