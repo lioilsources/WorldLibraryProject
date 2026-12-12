@@ -19,6 +19,7 @@ GROUP_LABEL = {
     "pali": "Pálijský kánon (Theraváda)", "sanskrit": "Sanskrtská tradice", "chinese": "Čínská tradice",
     "greek_latin": "Řecko-římská antika", "european": "Staroanglická a staroseverská tradice",
     "european_philosophy": "Novověká evropská filosofie", "avesta": "Avesta (zoroastrismus)", "egypt": "Staroegyptské texty",
+    "bible": "Hebrejská Bible (Tanach)",
 }
 LANG_CS = {"pi": "pálí", "sa": "sanskrt", "lzh": "klasická čínština", "zh": "čínština", "grc": "stará řečtina",
            "lat": "latina", "de": "němčina", "en": "angličtina", "ang": "staroangličtina", "non": "staroseverština",
