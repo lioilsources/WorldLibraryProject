@@ -199,13 +199,9 @@ https://tipitaka.org/pdf/romn/Abhidhammapi%E1%B9%ADaka.zip
   out=abhidhamma_pitaka.zip
 
 # === 10. BIBLE ===
-https://archive.org/download/westminsterleningradcodexhebrew/Westminster%20Leningrad%20Codex%20%28Hebrew%29.pdf
-  dir=/ancient_origins_1TB/bible/hebrew
-  out=westminster_leningrad_codex.pdf
-
-https://archive.org/download/Leningrad_Codex/Leningrad.pdf
-  dir=/ancient_origins_1TB/bible/hebrew
-  out=full_leningrad_codex.pdf
+# Hebrejská Bible se nestahuje odsud: 39 knih je v downloads/bible/hebrew/wlc_txt
+# (Open Scriptures Hebrew Bible, viz rag/registry/works.d/bible.yaml). PDF
+# Leningradského kodexu z archive.org jsou vyřazená — transliterační font dával mojibake.
 
 # === 11. SUMER (ETCSL) ===
 # Poznámka: archive.org občas vrací 503 – při chybě zkus znovu
