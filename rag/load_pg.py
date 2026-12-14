@@ -118,8 +118,16 @@ def replace_work(conn, work_id: str, chapters: list[dict], chunks: list[dict]) -
             keep = [c["id"] for c in chunks if old_sha.get(c["id"]) == c["text_sha"]]
             cur.execute("CREATE TEMP TABLE IF NOT EXISTS keep_enrich (LIKE chunk_enrichment INCLUDING ALL) ON COMMIT DROP")
             cur.execute("DELETE FROM keep_enrich")
+            # generované sloupce (tsv_cs) se vložit nedají — kopírují se jen ostatní
+            cur.execute(
+                """SELECT string_agg(quote_ident(column_name), ', ' ORDER BY ordinal_position)
+                   FROM information_schema.columns
+                   WHERE table_schema = current_schema() AND table_name = 'chunk_enrichment'
+                     AND is_generated = 'NEVER'""")
+            cols = cur.fetchone()[0]
             if keep:
-                cur.execute("INSERT INTO keep_enrich SELECT * FROM chunk_enrichment WHERE chunk_id = ANY(%s)", (keep,))
+                cur.execute(f"INSERT INTO keep_enrich ({cols}) SELECT {cols} FROM chunk_enrichment WHERE chunk_id = ANY(%s)",
+                            (keep,))
             # kapitolová summary zachovat podle id, když text kapitoly zůstal (char_count)
             cur.execute("DELETE FROM chunks WHERE work_id = %s", (work_id,))
             cur.execute("DELETE FROM chapters WHERE work_id = %s", (work_id,))
@@ -149,7 +157,7 @@ def replace_work(conn, work_id: str, chapters: list[dict], chunks: list[dict]) -
                         bigrams(text) if (c.get("lang") in CJK) else None,
                     ))
             if keep:
-                cur.execute("INSERT INTO chunk_enrichment SELECT * FROM keep_enrich ON CONFLICT DO NOTHING")
+                cur.execute(f"INSERT INTO chunk_enrichment ({cols}) SELECT {cols} FROM keep_enrich ON CONFLICT DO NOTHING")
     return len(chapters), len(chunks), len(keep)
 
 
