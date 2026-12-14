@@ -201,20 +201,25 @@ _DROP_TAGS = {"note", "bibl", "del", "app", "rdg", "teiHeader", "figDesc", "pb",
 
 
 def _strip_noise(el) -> None:
-    """Odstraní aparát a poznámky (in place); <lem> se ponechá jako text."""
-    for tag in list(_DROP_TAGS):
-        for n in el.iter(f"{{{TEI}}}{tag}"):
-            parent = n.getparent()
-            if parent is None:
-                continue
-            # zachovat tail (text za elementem)
-            if n.tail:
-                prev = n.getprevious()
-                if prev is not None:
-                    prev.tail = (prev.tail or "") + n.tail
-                else:
-                    parent.text = (parent.text or "") + n.tail
-            parent.remove(n)
+    """Odstraní aparát a poznámky (in place); <lem> se ponechá jako text.
+
+    Uzly se nejdřív posbírají a mažou se až potom, v pořadí dokumentu. Mazání
+    během `iter()` průchod ukončilo, jakmile smazaný uzel obsahoval další shodu
+    (poznámka v poznámce) — všechny pozdější uzly téže značky pak v textu
+    zůstaly, a které to byly, záviselo na pořadí značek v množině, tedy na
+    PYTHONHASHSEED."""
+    for n in list(el.iter(*(f"{{{TEI}}}{tag}" for tag in _DROP_TAGS))):
+        parent = n.getparent()
+        if parent is None:
+            continue
+        # zachovat tail (text za elementem)
+        if n.tail:
+            prev = n.getprevious()
+            if prev is not None:
+                prev.tail = (prev.tail or "") + n.tail
+            else:
+                parent.text = (parent.text or "") + n.tail
+        parent.remove(n)
 
 
 def _render(el) -> str:
