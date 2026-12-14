@@ -407,3 +407,6 @@ funkčního dělení na kapitoly se do čtečky nedostane.
    jsou stejný případ, ale jmenovaná nebyla — před smazáním se zeptej.
    Technicky jde o `git rm` a úklid `urls.txt` a `EXCLUDE_PATH_MARKERS`;
    historie se nepřepisuje, takže se zmenší nové klony, ne úložiště LFS.
+   **Stav:** PDF hebrejské Bible (dva soubory, 719 MB) smazána 2026-12-13,
+   když bylo 39 knih z `morphhb` nahraných a eval prošel. Mayské kodexy
+   v `downloads/maya/` zatím zůstávají.

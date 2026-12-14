@@ -78,8 +78,6 @@ EXCLUDE_PATH_MARKERS = (
     "european_philosophy/kant",  # frakturové OCR — nečitelné
     "hegel_werke_vol1",          # frakturové OCR; Suhrkamp bandy (band01/03/05) jsou čisté
     "madrid_codex", "grolier_codex", "dresden_kingsborough",  # obrazová faksimile, text jen popisky
-    "westminster_leningrad_codex",  # hebrejština přes transliterační font → mojibake
-    "full_leningrad_codex",      # totéž, jiný sken
     "avesta_geldner_critical",   # sken bez textové vrstvy (736 stran, 0 znaků)
     "maya/",                     # kodexy = obrazová faksimile
     "sanskrit/ramayana",         # skeny bez použitelné textové vrstvy — čeká na OCR / GRETIL
