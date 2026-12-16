@@ -3,9 +3,11 @@
 
 LLM ke každému dílu napíše anglický popis motivu (40–70 slov: scéna nebo
 symbol z díla, kompozice, žádný text, žádné portréty skutečných lidí).
-Styl edice (dřevoryt) a paletu podle jazyka originálu sem nepíše — ty
-skládá až `--dump` do finálního promptu pro obrazový model, takže změna
-stylu znamená jen nový dump, ne nový běh LLM. Plán: PLAN-covers.md
+Styl obálky podle kultury a epochy originálu (`style_for`: řecká váza,
+pompejská freska, byzantská mozaika, čínská tuš, …) sem nepíše — skládá
+ho až `--dump` do finálního promptu pro obrazový model, takže změna stylu
+znamená jen nový dump, ne nový běh LLM. Sloupec `cover_palette` drží klíč
+stylu z posledního běhu LLM, jen pro přehled. Plán: PLAN-covers.md
 v Kindlify.
 
     python3 cover_prompts.py --llm-url http://localhost:8005/v1 --model qwen36 --priority 3
@@ -34,28 +36,60 @@ from llm_batch import LLMBatch, input_sha  # noqa: E402
 
 PROMPT_VERSION = "cover-v1"
 
-# Styl edice — jedna řada pro celou knihovnu (rozhodnutí Olina 2026-11-24).
-STYLE = ("Woodcut book cover illustration, bold carved black linework, visible wood grain texture, "
-         "limited flat colors, strong central composition, generous empty margins, "
-         "no text, no letters, no lettering, no signature, no border")
+# Shared by every style: what makes the series one series.
+COMMON = ("book cover illustration, strong central composition, generous empty margins, "
+          "no text, no letters, no lettering, no inscriptions, no signature, no border")
 
-# Paleta podle jazyka originálu: dvě až tři tiskové barvy na papíře.
-PALETTES = {
-    "grc": "black ink with terracotta red and ochre on cream paper",
-    "lat": "black ink with imperial purple and gold ochre on parchment",
-    "pi": "black ink with saffron orange and deep maroon on palm-leaf beige",
-    "sa": "black ink with saffron and indigo on warm paper",
-    "zh": "black ink with vermilion red on rice paper",
-    "lzh": "black ink with vermilion red on rice paper",
-    "ang": "black ink with moss green and rust on oatmeal paper",
-    "non": "black ink with slate blue and rust red on oatmeal paper",
-    "de": "black ink with dark green and brick red on off-white paper",
-    "ae": "black ink with fire orange and lapis blue on sand paper",
-    "egy": "black ink with turquoise and sandstone yellow on papyrus",
-    "he": "black ink with deep blue and gold on parchment",
-    "ar": "black ink with emerald green and gold on cream paper",
+# Style by epoch and culture of the original (Olin's decision 2026-12-16; the
+# first run was one woodcut series for everything). Each entry carries its palette.
+STYLES = {
+    "greek": "Ancient Greek red-figure vase painting rendered as a flat rectangular panel, terracotta orange "
+             "figures with fine black line detail on a glossy black ground, no ornamental border",
+    "roman": "Roman fresco in the Pompeian style, flat matte plaster colors of cinnabar red, ochre and "
+             "green earth, soft brushwork, slightly weathered wall surface",
+    "christian": "Byzantine mosaic of small glass and stone tesserae, shimmering gold ground, "
+                 "deep blue and crimson accents, solemn frontal figures",
+    "modern": "Copperplate engraving of the 17th to 19th century, fine cross-hatched black lines on "
+              "off-white paper, restrained hand-tinted color washes",
+    "hebrew": "Ancient Near Eastern wall painting in the manner of the Dura-Europos synagogue frescoes, "
+              "flat figures, lapis blue, ochre and dark red on plaster",
+    "pali": "Ancient Indian Buddhist cave mural in the manner of Ajanta, warm earth pigments, "
+            "saffron, malachite green and deep maroon, graceful flowing outlines",
+    "sanskrit": "Indian Rajput miniature painting, jewel-like opaque watercolor, flat saffron, indigo and "
+                "vermilion fields, fine gold detail",
+    "chinese": "Chinese ink wash painting on silk, shan shui landscape tradition, black ink in graded "
+               "washes with touches of vermilion and pale mineral green, no seals, no calligraphy",
+    "norse": "Early medieval Norse and Anglo-Saxon carved wood relief with interlace knotwork, "
+             "dark oak, slate blue and rust red paint traces",
+    "egyptian": "Ancient Egyptian tomb wall painting, flat profile figures, turquoise, sandstone yellow, "
+                "red ochre and black on limestone plaster",
+    "persian": "Achaemenid Persian stone relief combined with glazed brick colors, lapis blue, "
+               "turquoise, fire orange and gold",
+    "islamic": "Islamic geometric tile mosaic and arabesque ornament, no figures, emerald green, "
+               "cobalt blue, turquoise and gold on cream",
+    "woodcut": "Woodcut, bold carved black linework, visible wood grain texture, limited flat colors "
+               "of black ink with one muted red on cream paper",
 }
-DEFAULT_PALETTE = "black ink with one muted red on cream paper"
+LANG_STYLE = {"grc": "greek", "lat": "roman", "he": "hebrew", "pi": "pali", "sa": "sanskrit",
+              "zh": "chinese", "lzh": "chinese", "ang": "norse", "non": "norse", "de": "modern",
+              "egy": "egyptian", "ae": "persian", "ar": "islamic"}
+# Greek and Latin works of the Bible, the Church and Byzantium.
+CHRISTIAN_AUTHORS = {"septuaginta", "new testament", "barnabae epistula", "clement of alexandria",
+                     "eusebius of caesarea", "basil, saint, bishop of caesarea", "john of damascus, saint",
+                     "zonaras", "procopius", "tertullian", "pseudo-tertullian", "jerome, saint",
+                     "minucius felix, marcus", "prudentius"}
+MODERN_AUTHORS = {"rené descartes", "benedictus de spinoza"}
+
+
+def style_for(lang: str | None, author: str | None = None) -> str:
+    """Style key by the original's culture, refined by epoch through the author."""
+    a = (author or "").lower()
+    if a in CHRISTIAN_AUTHORS:
+        return "christian"
+    if a in MODERN_AUTHORS:
+        return "modern"
+    return LANG_STYLE.get((lang or "").lower(), "woodcut")
+
 
 SYSTEM = ("You are an art director for a series of classic-literature book covers. You describe ONE image "
           "for each work: a scene, object or symbol that a reader of the work would recognise. "
@@ -79,10 +113,6 @@ WORD_RE = re.compile(r"\w+")
 TEXT_WORDS = re.compile(r"\b(text|letters?|lettering|inscriptions?|titles?|words?|captions?|writing)\b", re.I)
 
 
-def palette_for(lang: str | None) -> str:
-    return PALETTES.get((lang or "").lower(), DEFAULT_PALETTE)
-
-
 def clean_motif(raw) -> str | None:
     """Motiv z odpovědi LLM, nebo None, když je k ničemu."""
     if not isinstance(raw, str):
@@ -96,8 +126,8 @@ def clean_motif(raw) -> str | None:
     return " ".join(motif.split())
 
 
-def full_prompt(motif: str, palette: str) -> str:
-    return f"{STYLE}. Palette: {palette}. {motif}"
+def full_prompt(motif: str, style: str) -> str:
+    return f"{STYLES[style]}, {COMMON}. {motif}"
 
 
 def asset_for(work_id: str) -> str:
@@ -110,13 +140,14 @@ def dump(conn, out: Path, priority: int | None) -> int:
     if priority:
         where.append("priority <= %s"); params.append(priority)
     with conn.cursor() as cur:
-        cur.execute(f"SELECT id, cover_prompt, cover_palette FROM works WHERE {' AND '.join(where)} ORDER BY priority, id",
-                    params)
+        cur.execute(f"SELECT id, cover_prompt, lang_original, author FROM works WHERE {' AND '.join(where)} "
+                    "ORDER BY priority, id", params)
         rows = cur.fetchall()
     with out.open("w", encoding="utf-8") as f:
-        for wid, motif, palette in rows:
-            prompt = full_prompt(motif, palette or DEFAULT_PALETTE)
-            f.write(json.dumps({"work_id": wid, "asset": asset_for(wid), "prompt": prompt,
+        for wid, motif, lang, author in rows:
+            style = style_for(lang, author)
+            prompt = full_prompt(motif, style)
+            f.write(json.dumps({"work_id": wid, "asset": asset_for(wid), "style": style, "prompt": prompt,
                                 "prompt_sha": hashlib.sha1(prompt.encode()).hexdigest()[:12]},
                                ensure_ascii=False) + "\n")
     print(f"{len(rows)} promptů → {out}")
@@ -154,6 +185,8 @@ def main() -> int:
             where.append("cover_prompt ~* %s"); params.append(args.redo)
         elif not args.force:
             where.append("(cover_input_sha IS NULL OR cover_input_sha NOT LIKE %s)"); params.append(PROMPT_VERSION + ":%")
+            # Hand-written motifs (cover_model 'manual') survive a changed summary.
+            where.append("cover_model IS DISTINCT FROM 'manual'")
         if args.priority:
             where.append("priority <= %s"); params.append(args.priority)
         if args.work:
@@ -185,7 +218,7 @@ def main() -> int:
             with conn_w.cursor() as cur:
                 cur.execute("""UPDATE works SET cover_prompt = %s, cover_palette = %s, cover_model = %s,
                                cover_input_sha = %s, cover_at = now() WHERE id = %s""",
-                            (motif, palette_for(item["lang_original"]), model,
+                            (motif, style_for(item["lang_original"], item["author"]), model,
                              PROMPT_VERSION + ":" + item["_sha"], item["id"]))
             conn_w.commit()
             return True

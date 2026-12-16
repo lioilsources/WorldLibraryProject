@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 
 W, H = 832, 1248
-NEG = ("text, letters, words, writing, title, watermark, signature, logo, frame, border, "
+NEG = ("text, letters, words, writing, title, inscription, calligraphy, seal stamp, watermark, "
+       "signature, logo, frame, border, "
        "photograph, photorealistic, 3d render, modern objects, blurry, deformed hands, extra fingers")
 
 # Pilot napříč tradicemi: známá díla i jedno málo známé (2. list Timotejovi),
@@ -46,6 +47,7 @@ def main() -> int:
     p.add_argument("prompts", type=Path)
     p.add_argument("--pilot", action="store_true", help="24 děl z PILOT, seedy 1 a 2")
     p.add_argument("--index", type=Path, help="jen díla z index.json Kindlify")
+    p.add_argument("--per-style", type=int, default=0, help="pilot stylů: N děl z každého stylu")
     p.add_argument("--seeds", default="1", help="čárkami oddělené seedy (celá dávka)")
     p.add_argument("--chunk", type=int, default=0, help="rozdělit do souborů po N jobech")
     p.add_argument("--out-dir", type=Path)
@@ -62,6 +64,13 @@ def main() -> int:
         if a.index:
             assets = {e["asset"] for e in json.loads(a.index.read_text(encoding="utf-8"))["bundles"]}
             keep = [r for r in keep if r["asset"] in assets]
+        if a.per_style:
+            # Spread over the list so a style's sample is not just its first author.
+            by_style: dict[str, list] = {}
+            for r in keep:
+                by_style.setdefault(r.get("style", ""), []).append(r)
+            keep = [rs[i * len(rs) // a.per_style] for rs in by_style.values()
+                    for i in range(min(a.per_style, len(rs)))]
         jobs = [job(r, int(s)) for r in keep for s in a.seeds.split(",")]
 
     lines = [json.dumps(j, ensure_ascii=False) for j in jobs]
