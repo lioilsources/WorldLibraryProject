@@ -5,18 +5,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from cover_prompts import DEFAULT_PALETTE, STYLE, asset_for, clean_motif, full_prompt, palette_for  # noqa: E402
+from cover_prompts import COMMON, STYLES, asset_for, clean_motif, full_prompt, style_for  # noqa: E402
 
 MOTIF = ("A small bronze-armoured warrior seen from behind on a rocky shore, facing a fleet of black "
          "ships with tall curved prows, smoke rising from a burning camp in the distance, a single "
          "eagle circling above the masts under a low sun")
 
 
-def test_paleta_podle_jazyka_a_vychozi():
-    assert "terracotta" in palette_for("grc")
-    assert palette_for("LAT") == palette_for("lat")
-    assert palette_for("xx") == DEFAULT_PALETTE
-    assert palette_for(None) == DEFAULT_PALETTE
+def test_styl_podle_kultury_a_epochy():
+    assert style_for("grc", "Homer") == "greek"
+    assert style_for("LAT", "Cicero, Marcus Tullius") == "roman"
+    assert style_for("grc", "New Testament") == "christian"
+    assert style_for("lat", "Tertullian") == "christian"
+    assert style_for("lat", "René Descartes") == "modern"
+    assert style_for("lzh") == style_for("zh") == "chinese"
+    assert style_for("xx") == style_for(None) == "woodcut"
+    assert all(k in STYLES for k in ("greek", "roman", "christian", "modern", "hebrew", "pali", "sanskrit",
+                                     "chinese", "norse", "egyptian", "persian", "islamic"))
 
 
 def test_motiv_se_cisti_a_hlida_delku():
@@ -35,11 +40,11 @@ def test_zminka_o_textu_z_motivu_zmizi():
         assert w not in m.lower()
 
 
-def test_finalni_prompt_ma_styl_paletu_a_motiv():
-    p = full_prompt(MOTIF, palette_for("grc"))
-    assert p.startswith(STYLE)
-    assert "terracotta" in p and MOTIF in p
-    assert "woodcut" in p.lower() and "no text" in p.lower()
+def test_finalni_prompt_ma_styl_spolecny_zaklad_a_motiv():
+    p = full_prompt(MOTIF, "greek")
+    assert p.startswith(STYLES["greek"])
+    assert COMMON in p and MOTIF in p
+    assert "red-figure" in p and "no text" in p.lower()
 
 
 def test_asset_odpovida_jmenu_bundlu():
