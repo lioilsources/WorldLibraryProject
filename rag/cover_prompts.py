@@ -49,8 +49,8 @@ STYLES = {
              "green earth, soft brushwork, slightly weathered wall surface",
     "christian": "Byzantine mosaic of small glass and stone tesserae, shimmering gold ground, "
                  "deep blue and crimson accents, solemn frontal figures",
-    "modern": "Copperplate engraving of the 17th to 19th century, fine cross-hatched black lines on "
-              "off-white paper, restrained hand-tinted color washes",
+    "modern": "Romantic-era oil painting with deep chiaroscuro, smooth glazes, muted umber, "
+              "slate grey and warm gold tones",
     "hebrew": "Ancient Near Eastern wall painting in the manner of the Dura-Europos synagogue frescoes, "
               "flat figures, lapis blue, ochre and dark red on plaster",
     "pali": "Ancient Indian Buddhist cave mural in the manner of Ajanta, warm earth pigments, "
@@ -60,7 +60,7 @@ STYLES = {
     "chinese": "Chinese ink wash painting on silk, shan shui landscape tradition, black ink in graded "
                "washes with touches of vermilion and pale mineral green, no seals, no calligraphy",
     "norse": "Early medieval Norse and Anglo-Saxon carved wood relief with interlace knotwork, "
-             "dark oak, slate blue and rust red paint traces",
+             "dark oak, slate blue and rust red paint traces, no runes",
     "egyptian": "Ancient Egyptian tomb wall painting, flat profile figures, turquoise, sandstone yellow, "
                 "red ochre and black on limestone plaster",
     "persian": "Achaemenid Persian stone relief combined with glazed brick colors, lapis blue, "
