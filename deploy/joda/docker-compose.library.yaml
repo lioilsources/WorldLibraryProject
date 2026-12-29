@@ -56,7 +56,8 @@ services:
     shm_size: 256m
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U library -d library"]
-      interval: 10s
+      interval: 30s
+      start_interval: 2s
       timeout: 5s
       retries: 5
       start_period: 20s
