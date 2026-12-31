@@ -13,6 +13,7 @@ Použití (M2, Chroma na JODA):
 
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -159,7 +160,7 @@ def entry_mbh(work: str, info: dict) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--chroma-url", default="http://192.168.88.88:8006")
+    p.add_argument("--chroma-url", default=os.environ.get("CHROMA_URL", "http://127.0.0.1:8007"))
     p.add_argument("--summaries", default=str(Path(__file__).parent.parent / "summaries.json"))
     p.add_argument("--out", default=str(Path(__file__).parent / "works.yaml"))
     args = p.parse_args()
