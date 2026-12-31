@@ -13,6 +13,7 @@ Použití (SPARK, kde je tokenizer v cache):
 
 import argparse
 import json
+import os
 import statistics
 import sys
 from collections import defaultdict
@@ -59,7 +60,7 @@ def from_jsonl(path: str, sample: int):
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Histogram tokenů chunků")
-    p.add_argument("--chroma-url", default="http://192.168.88.88:8006")
+    p.add_argument("--chroma-url", default=os.environ.get("CHROMA_URL", "http://127.0.0.1:8007"))
     p.add_argument("--collection", default="books")
     p.add_argument("--jsonl", help="číst z JSONL místo Chromy")
     p.add_argument("--sample", type=int, default=400, help="chunků na skupinu")

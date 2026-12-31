@@ -151,7 +151,7 @@ def main() -> int:
     load_dotenv()
     p = argparse.ArgumentParser(description="Eval agenta Právník (bez LLM)")
     p.add_argument("--pg-dsn", default=os.environ.get("LAW_PG_DSN"))
-    p.add_argument("--law-url", default=os.environ.get("LAW_URL", "http://192.168.88.66:8098"))
+    p.add_argument("--law-url", default=os.environ.get("LAW_URL", "http://127.0.0.1:8098"))
     p.add_argument("--only", choices=["draft", "review"])
     args = p.parse_args()
     if not args.pg_dsn:

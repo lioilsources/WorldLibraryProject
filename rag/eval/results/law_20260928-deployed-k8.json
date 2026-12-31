@@ -2,7 +2,7 @@
  "summary": {
   "label": "nasazeno na SPARKu: mapa pojmů + přilehlé § (produkční konfig)",
   "mode": "service",
-  "service": "http://192.168.88.66:8098",
+  "service": "http://spark.example:8098",
   "top_k": 8,
   "max_per_work": 6,
   "cite_hit_rate": 1.0,

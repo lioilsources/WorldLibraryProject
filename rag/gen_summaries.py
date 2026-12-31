@@ -13,6 +13,7 @@ Použití (na SPARK):
 
 import argparse
 import json
+import os
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
@@ -29,7 +30,7 @@ PROMPT = (
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Anotace děl do summaries.json")
-    p.add_argument("--chroma-url", default="http://192.168.88.88:8006")
+    p.add_argument("--chroma-url", default=os.environ.get("CHROMA_URL", "http://127.0.0.1:8007"))
     p.add_argument("--collection", default="books")
     p.add_argument("--llm-url", default="http://localhost:8080/v1",
                    help="AiStack gateway (LiteLLM není publikovaný na host)")

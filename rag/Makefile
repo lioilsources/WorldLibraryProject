@@ -128,7 +128,7 @@ restart-law-chat:
 # Eval Právníka proti běžící službě (produkční konfigurace, bez druhého embedderu
 # v paměti SPARKu — jde i z M2 přes LAN). Přímý režim s vlastním embedderem:
 #   make eval-law EVAL_LAW_ARGS="--mode vec"   (na SPARKu, když je volná paměť)
-LAW_URL       ?= http://192.168.88.66:8098
+LAW_URL       ?= http://$(or $(SPARK_HOST),127.0.0.1):8098
 EVAL_LAW_ARGS ?= --service $(LAW_URL)
 eval-law:
 	$(PY) eval/eval_law.py $(EVAL_LAW_ARGS) --top-k $(LAW_TOP_K)
